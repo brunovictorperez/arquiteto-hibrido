@@ -1,0 +1,4307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arquiteto Híbrido | Estúdio de 1 Pessoa com Entrega de 10</title>
+  <meta name="description" content="O sistema operacional completo de IA para arquitetos, designers e criativos. Explore a Casa Mirante · 540 m² em 5 viradas visuais. 40 aulas em 5 blocos.">
+  <meta property="og:title" content="Arquiteto Híbrido | Estúdio de 1 Pessoa com Entrega de 10">
+  <meta property="og:description" content="Autoria humana com multiplicação tecnológica. Exposição visual interativa da Casa Mirante · 540 m², 5 blocos estruturais e ecossistema completo.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Tokens oficiais do Brandbook Arquiteto Hibrido (v1.0) */
+    :root {
+      --ah-ink: #161616;
+      --ah-paper: #F4F1EA;
+      --ah-white: #FFFFFF;
+      --ah-surface: #FAF8F4;
+      --ah-sand: #E6DFD3;
+      --ah-hairline: #D5CEC2;
+      --ah-muted: #5A5650;
+      --ah-oak: #3B2B22;
+      --ah-code-bg: #1E1D1B;
+      --ah-sage: #CFD5CC;
+      --ah-clay: #D8C7BA;
+      --ah-slate: #CFD3D6;
+      /* Terracota: CTAs, preco R$ 697 e barra fina de progresso da exposicao */
+      --ah-cta: #9E472A;
+      --ah-cta-hover: #80371F;
+
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Instrument Serif', 'Playfair Display', Georgia, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-pill: 9999px;
+
+      --container-max: 1200px;
+      --header-h: 72px;
+      --shadow-card: 0 1px 2px rgba(22, 22, 22, 0.04);
+      --shadow-pill: 0 8px 24px rgba(22, 22, 22, 0.14);
+      --shadow-frame: 0 24px 60px rgba(22, 22, 22, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--ah-paper);
+      color: var(--ah-ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    .ah-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.08em;
+      letter-spacing: -0.01em;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ah-muted);
+    }
+
+    .section {
+      padding-block: 88px;
+      border-top: 1px solid var(--ah-hairline);
+    }
+
+    .section--surface {
+      background-color: var(--ah-surface);
+    }
+
+    .section--white {
+      background-color: var(--ah-white);
+    }
+
+    .section--ink {
+      background-color: var(--ah-ink);
+      color: var(--ah-paper);
+      border-top-color: rgba(244, 241, 234, 0.12);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: 32px;
+      align-items: end;
+      margin-bottom: 44px;
+    }
+
+    .section-title {
+      margin: 12px 0 0;
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+
+    .section-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.1em;
+      letter-spacing: -0.01em;
+    }
+
+    .section-lead {
+      margin: 0;
+      font-size: 16px;
+      color: var(--ah-muted);
+      line-height: 1.65;
+    }
+
+    .section--ink .eyebrow,
+    .section--ink .section-lead {
+      color: rgba(244, 241, 234, 0.68);
+    }
+
+    .ah-arch-grid {
+      background-image:
+        linear-gradient(to right, rgba(22, 22, 22, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(22, 22, 22, 0.055) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+
+    /* Botao primario exclusivo Terracota */
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--ah-cta);
+      color: var(--ah-white);
+      border: 1px solid var(--ah-cta);
+      border-radius: var(--radius-pill);
+      padding: 15px 28px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-cta:hover {
+      background-color: var(--ah-cta-hover);
+      border-color: var(--ah-cta-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-cta:focus-visible,
+    .btn-outline:focus-visible,
+    .expo-step-btn:focus-visible,
+    .expo-play-toggle:focus-visible,
+    .faq-trigger:focus-visible,
+    .menu-toggle:focus-visible,
+    .hero-vsl-play:focus-visible,
+    .triple-pill:focus-visible,
+    .triple-handle:focus-visible {
+      outline: 2px solid var(--ah-ink);
+      outline-offset: 3px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: transparent;
+      color: var(--ah-ink);
+      border: 1px solid var(--ah-ink);
+      border-radius: var(--radius-pill);
+      padding: 14px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.1;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--ah-ink);
+      color: var(--ah-paper);
+    }
+
+    /* 01. HEADER (72px) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: var(--header-h);
+      background-color: rgba(244, 241, 234, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--ah-hairline);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Recorte limpo do monograma AH a partir de logo-positivo-transparente.png (980x1120) */
+    .brand-mark {
+      position: relative;
+      width: 44px;
+      height: 36px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-mark img {
+      position: absolute;
+      width: 48px;
+      max-width: none;
+      height: auto;
+      left: 50%;
+      top: -1px;
+      transform: translateX(-50%);
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .brand-name em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.18em;
+      margin-left: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ah-muted);
+      transition: color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--ah-ink);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .btn-cta--header {
+      padding: 10px 18px;
+      font-size: 13px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--ah-hairline);
+      background: var(--ah-surface);
+      color: var(--ah-ink);
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      z-index: 55;
+      background: var(--ah-paper);
+      border-bottom: 1px solid var(--ah-hairline);
+      padding: 20px 24px 28px;
+      box-shadow: 0 12px 32px rgba(22, 22, 22, 0.1);
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 18px;
+    }
+
+    .mobile-drawer nav a {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--ah-hairline);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    /* 02. HERO EDITORIAL UNIVERSAL (5.5 + 6.5) */
+    .hero {
+      padding-block: 56px 76px;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5.5fr) minmax(0, 6.5fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border: 1px solid var(--ah-hairline);
+      border-radius: var(--radius-pill);
+      background: var(--ah-surface);
+      margin-bottom: 22px;
+    }
+
+    .hero-meta .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--ah-ink);
+    }
+
+    .hero-title {
+      margin: 0 0 22px;
+      font-size: clamp(2.35rem, 4.3vw, 3.85rem);
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+      font-weight: 700;
+    }
+
+    .hero-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.08em;
+      letter-spacing: -0.015em;
+      display: inline-block;
+    }
+
+    .hero-sub {
+      margin: 0 0 30px;
+      max-width: 560px;
+      font-size: 17.5px;
+      line-height: 1.6;
+      color: var(--ah-muted);
+    }
+
+    .hero-sub strong {
+      color: var(--ah-ink);
+      font-weight: 600;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .hero-microcopy {
+      margin: 0 0 30px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ah-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--ah-hairline);
+      max-width: 560px;
+    }
+
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      line-height: 1;
+      color: var(--ah-ink);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--ah-muted);
+      line-height: 1.35;
+    }
+
+    /* Espaco Oficial de Video VSL 16:9 (Casa Mirante) */
+    .hero-vsl-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background-color: var(--ah-ink);
+      border: 1px solid rgba(22, 22, 22, 0.16);
+      box-shadow: var(--shadow-frame);
+    }
+
+    .hero-vsl-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.01);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-vsl-frame:hover .hero-vsl-bg {
+      transform: scale(1.04);
+    }
+
+    .hero-vsl-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(22, 22, 22, 0.42) 0%,
+        rgba(22, 22, 22, 0.22) 48%,
+        rgba(22, 22, 22, 0.74) 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-vsl-tag {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background-color: rgba(255, 255, 255, 0.94);
+      color: var(--ah-ink);
+      border-radius: var(--radius-pill);
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: var(--shadow-pill);
+      pointer-events: none;
+    }
+
+    .hero-vsl-tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--ah-cta);
+      flex-shrink: 0;
+    }
+
+    .hero-vsl-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background-color: var(--ah-white);
+      color: var(--ah-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 36px rgba(22, 22, 22, 0.34);
+      transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+
+    .hero-vsl-play svg {
+      margin-left: 3px;
+      width: 20px;
+      height: 22px;
+    }
+
+    .hero-vsl-play:hover {
+      background-color: var(--ah-cta);
+      color: var(--ah-white);
+      transform: translate(-50%, -50%) scale(1.07);
+      box-shadow: 0 18px 42px rgba(158, 71, 42, 0.42);
+    }
+
+    .hero-vsl-caption {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 16px;
+      z-index: 2;
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 1px 8px rgba(22, 22, 22, 0.62);
+      pointer-events: none;
+    }
+
+    /* 03. EXPOSICAO INTERATIVA (APPLE EDITORIAL, AUTO-AVANCAVEL) */
+    .expo-player {
+      background: var(--ah-white);
+      border: 1px solid var(--ah-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 16px 44px rgba(22, 22, 22, 0.05);
+    }
+
+    .expo-rail {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 0;
+      border-bottom: 1px solid var(--ah-hairline);
+      background: var(--ah-surface);
+    }
+
+    .expo-steps {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      min-width: 0;
+    }
+
+    .expo-step-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 18px 18px;
+      border: none;
+      border-right: 1px solid rgba(213, 206, 194, 0.6);
+      background: transparent;
+      color: var(--ah-muted);
+      text-align: left;
+      transition: color 0.2s ease, background-color 0.2s ease;
+      overflow: hidden;
+    }
+
+    .expo-step-btn:hover {
+      color: var(--ah-ink);
+      background: rgba(230, 223, 211, 0.28);
+    }
+
+    .expo-step-btn[aria-selected="true"] {
+      color: var(--ah-ink);
+      background: var(--ah-white);
+    }
+
+    .expo-step-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--ah-muted);
+      flex-shrink: 0;
+    }
+
+    .expo-step-btn[aria-selected="true"] .expo-step-num {
+      color: var(--ah-cta);
+      font-weight: 600;
+    }
+
+    .expo-step-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .expo-step-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2.5px;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .expo-step-btn[aria-selected="true"] .expo-step-track {
+      background: rgba(158, 71, 42, 0.14);
+    }
+
+    .expo-step-fill {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--ah-cta);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    .expo-play-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 20px;
+      border: none;
+      background: transparent;
+      color: var(--ah-muted);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .expo-play-toggle:hover {
+      color: var(--ah-ink);
+      background: rgba(230, 223, 211, 0.35);
+    }
+
+    .expo-play-toggle svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    /* Palco amplo 2 colunas: 62% Visual + 38% Sintese Curta */
+    .expo-stage-wrap {
+      position: relative;
+      min-height: 440px;
+    }
+
+    .expo-slide {
+      display: none;
+      grid-template-columns: minmax(0, 62fr) minmax(0, 38fr);
+      min-height: 440px;
+      animation: expoSlideFade 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .expo-slide.is-active {
+      display: grid;
+    }
+
+    @keyframes expoSlideFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .expo-visual {
+      position: relative;
+      overflow: hidden;
+      background: var(--ah-paper);
+      border-right: 1px solid var(--ah-hairline);
+      min-height: 440px;
+    }
+
+    .expo-visual--dark {
+      background: var(--ah-ink);
+      color: var(--ah-paper);
+    }
+
+    .expo-synthesis {
+      padding: 44px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+      background: var(--ah-white);
+    }
+
+    .expo-meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--ah-oak);
+    }
+
+    .expo-meta-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ah-cta);
+    }
+
+    .expo-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(2rem, 2.9vw, 2.65rem);
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      color: var(--ah-ink);
+    }
+
+    .expo-desc {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.56;
+      color: var(--ah-muted);
+      max-width: 340px;
+    }
+
+    .expo-flow-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 22px;
+      margin-top: 4px;
+      border-top: 1px solid var(--ah-hairline);
+    }
+
+    .expo-microstep {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .expo-micro-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--ah-hairline);
+      background: var(--ah-surface);
+      color: var(--ah-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .expo-microstep span {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      color: var(--ah-ink);
+      line-height: 1.25;
+    }
+
+    .expo-flow-arrow {
+      color: var(--ah-hairline);
+      flex-shrink: 0;
+      margin-top: 12px;
+    }
+
+    .expo-slide-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ah-muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* Visual 01: Waveform -> Seta -> Ata + 4 Swatches */
+    .vis-01 {
+      height: 100%;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-image:
+        linear-gradient(to right, rgba(22, 22, 22, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(22, 22, 22, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    .vis-01-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ah-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .vis-01-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin-block: 24px;
+    }
+
+    .vis-audio-card {
+      width: 210px;
+      padding: 24px 20px;
+      border-radius: var(--radius-md);
+      background: var(--ah-white);
+      border: 1px solid var(--ah-hairline);
+      box-shadow: 0 10px 28px rgba(22, 22, 22, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .vis-wave-svg rect {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wavePulse 1.5s ease-in-out infinite;
+    }
+
+    .vis-wave-svg rect:nth-child(2) { animation-delay: 0.12s; }
+    .vis-wave-svg rect:nth-child(3) { animation-delay: 0.24s; }
+    .vis-wave-svg rect:nth-child(4) { animation-delay: 0.36s; }
+    .vis-wave-svg rect:nth-child(5) { animation-delay: 0.48s; }
+    .vis-wave-svg rect:nth-child(6) { animation-delay: 0.32s; }
+    .vis-wave-svg rect:nth-child(7) { animation-delay: 0.18s; }
+    .vis-wave-svg rect:nth-child(8) { animation-delay: 0.06s; }
+    .vis-wave-svg rect:nth-child(9) { animation-delay: 0.28s; }
+    .vis-wave-svg rect:nth-child(10) { animation-delay: 0.42s; }
+    .vis-wave-svg rect:nth-child(11) { animation-delay: 0.2s; }
+
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.55; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    .vis-arrow-svg {
+      flex-shrink: 0;
+      color: var(--ah-oak);
+    }
+
+    .vis-arrow-line {
+      stroke-dasharray: 48;
+      stroke-dashoffset: 48;
+      animation: drawArrow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes drawArrow {
+      0% { stroke-dashoffset: 48; opacity: 0.35; }
+      45%, 80% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 0.35; }
+    }
+
+    .vis-ata-card {
+      width: 210px;
+      padding: 22px 20px;
+      border-radius: var(--radius-md);
+      background: var(--ah-ink);
+      color: var(--ah-paper);
+      box-shadow: 0 12px 30px rgba(22, 22, 22, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .vis-ata-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      color: var(--ah-clay);
+    }
+
+    .vis-ata-line {
+      height: 5px;
+      border-radius: 3px;
+      background: rgba(244, 241, 234, 0.22);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .vis-ata-line::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--ah-paper);
+      transform-origin: left center;
+      animation: ataReveal 3s ease-in-out infinite;
+    }
+
+    .vis-ata-line--s2::after { width: 78%; animation-delay: 0.2s; }
+    .vis-ata-line--s3::after { width: 90%; animation-delay: 0.4s; }
+    .vis-ata-line--s4::after { width: 62%; animation-delay: 0.6s; }
+
+    @keyframes ataReveal {
+      0%, 10% { transform: scaleX(0); opacity: 0.2; }
+      40%, 88% { transform: scaleX(1); opacity: 1; }
+      100% { transform: scaleX(1); opacity: 0.25; }
+    }
+
+    .vis-swatches-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .vis-swatch-chip {
+      background: var(--ah-white);
+      border: 1px solid var(--ah-hairline);
+      border-radius: var(--radius-sm);
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vis-swatch-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      border: 1px solid rgba(22, 22, 22, 0.12);
+      flex-shrink: 0;
+    }
+
+    .vis-swatch-code {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--ah-muted);
+      letter-spacing: 0.03em;
+    }
+
+    /* Visual 02: Ciclo animado entre Croqui -> Modelo 3D -> Render Final */
+    .vis-02 {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 440px;
+      overflow: hidden;
+      background: var(--ah-paper);
+    }
+
+    .vis-02 img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .vis-02-croqui {
+      z-index: 1;
+    }
+
+    .vis-02-skp {
+      z-index: 2;
+      clip-path: inset(0 100% 0 0);
+      animation: vis02Skp 9s ease-in-out infinite;
+    }
+
+    .vis-02-render {
+      z-index: 3;
+      clip-path: inset(0 100% 0 0);
+      animation: vis02Render 9s ease-in-out infinite;
+    }
+
+    @keyframes vis02Skp {
+      0%, 16% { clip-path: inset(0 100% 0 0); opacity: 1; }
+      31%, 88% { clip-path: inset(0 0% 0 0); opacity: 1; }
+      96%, 100% { clip-path: inset(0 0% 0 0); opacity: 0; }
+    }
+
+    @keyframes vis02Render {
+      0%, 50% { clip-path: inset(0 100% 0 0); opacity: 1; }
+      65%, 88% { clip-path: inset(0 0% 0 0); opacity: 1; }
+      96%, 100% { clip-path: inset(0 0% 0 0); opacity: 0; }
+    }
+
+    .vis-02-seam {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--ah-white);
+      box-shadow: 0 0 12px rgba(22, 22, 22, 0.38);
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0;
+      animation: vis02Seam 9s ease-in-out infinite;
+    }
+
+    @keyframes vis02Seam {
+      0%, 15% { left: 0%; opacity: 0; }
+      16% { left: 0%; opacity: 1; }
+      31% { left: 100%; opacity: 1; }
+      32%, 49% { left: 0%; opacity: 0; }
+      50% { left: 0%; opacity: 1; }
+      65% { left: 100%; opacity: 1; }
+      66%, 100% { left: 100%; opacity: 0; }
+    }
+
+    .vis-02-dims {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .vis-dim-draw {
+      stroke-dasharray: 280;
+      stroke-dashoffset: 280;
+      animation: dimTrace 4.2s ease-in-out infinite;
+    }
+
+    @keyframes dimTrace {
+      0% { stroke-dashoffset: 280; opacity: 0.25; }
+      45%, 82% { stroke-dashoffset: 0; opacity: 0.9; }
+      100% { stroke-dashoffset: 0; opacity: 0.25; }
+    }
+
+    .vis-02-steps-bar {
+      position: absolute;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow-pill);
+      white-space: nowrap;
+    }
+
+    .vis-02-stage-pill {
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ah-muted);
+      background: transparent;
+    }
+
+    .vis-02-stage-pill--1 { animation: vis02Pill1 9s ease-in-out infinite; }
+    .vis-02-stage-pill--2 { animation: vis02Pill2 9s ease-in-out infinite; }
+    .vis-02-stage-pill--3 { animation: vis02Pill3 9s ease-in-out infinite; }
+
+    @keyframes vis02Pill1 {
+      0%, 22%, 94%, 100% { background: var(--ah-ink); color: var(--ah-paper); }
+      26%, 90% { background: transparent; color: var(--ah-muted); }
+    }
+
+    @keyframes vis02Pill2 {
+      0%, 23%, 59%, 100% { background: transparent; color: var(--ah-muted); }
+      27%, 55% { background: var(--ah-ink); color: var(--ah-paper); }
+    }
+
+    @keyframes vis02Pill3 {
+      0%, 58%, 94%, 100% { background: transparent; color: var(--ah-muted); }
+      62%, 89% { background: var(--ah-ink); color: var(--ah-paper); }
+    }
+
+    .vis-corner-pill {
+      position: absolute;
+      top: 18px;
+      z-index: 6;
+      background: var(--ah-white);
+      color: var(--ah-ink);
+      border-radius: var(--radius-pill);
+      padding: 5px 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      box-shadow: var(--shadow-pill);
+    }
+
+    .vis-corner-pill--left { left: 18px; }
+    .vis-corner-pill--right { right: 18px; }
+
+    /* Visual 03: Interior + card flutuante EAP 3 barras + 10 disciplinas */
+    .vis-03 {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 440px;
+      overflow: hidden;
+    }
+
+    .vis-03 img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .vis-03-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(22, 22, 22, 0.56) 0%, rgba(22, 22, 22, 0.06) 55%);
+      pointer-events: none;
+    }
+
+    .vis-eap-card {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 22px;
+      background: rgba(250, 248, 244, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: 0 18px 40px rgba(22, 22, 22, 0.22);
+      z-index: 2;
+    }
+
+    .vis-eap-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .vis-eap-head span {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ah-oak);
+    }
+
+    .vis-eap-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .vis-eap-row {
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+    }
+
+    .vis-eap-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--ah-ink);
+    }
+
+    .vis-eap-track {
+      height: 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(22, 22, 22, 0.08);
+      overflow: hidden;
+    }
+
+    .vis-eap-bar {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transform-origin: left center;
+      animation: eapGrow 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .expo-slide:not(.is-active) .vis-eap-bar {
+      animation: none;
+      transform: scaleX(0);
+    }
+
+    @keyframes eapGrow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    /* Visual 04: Dark editorial 3 icones SVG animados */
+    .vis-04 {
+      height: 100%;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--ah-ink);
+      background-image:
+        linear-gradient(to right, rgba(244, 241, 234, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 241, 234, 0.055) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    .vis-04-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .vis-04-logo-mark {
+      position: relative;
+      width: 34px;
+      height: 28px;
+      overflow: hidden;
+      opacity: 0.72;
+    }
+
+    .vis-04-logo-mark img {
+      position: absolute;
+      width: 38px;
+      max-width: none;
+      height: auto;
+      left: 50%;
+      top: -1px;
+      transform: translateX(-50%);
+    }
+
+    .vis-04-trio {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-block: 24px;
+    }
+
+    .vis-dark-tile {
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(244, 241, 234, 0.16);
+      background: rgba(244, 241, 234, 0.04);
+      padding: 26px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .vis-dark-tile svg {
+      width: 44px;
+      height: 44px;
+      color: var(--ah-paper);
+    }
+
+    .vis-shield-pulse {
+      animation: shieldGlow 2.8s ease-in-out infinite;
+    }
+
+    @keyframes shieldGlow {
+      0%, 100% { opacity: 0.68; transform: scale(0.96); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+
+    .vis-dark-tile strong {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ah-paper);
+    }
+
+    .vis-dark-tile span {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: var(--ah-clay);
+    }
+
+    .vis-04-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.55);
+    }
+
+    /* Visual 05: Pilar 4 completo (3 selos graficos animados) */
+    .vis-05 {
+      height: 100%;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--ah-surface);
+      background-image:
+        linear-gradient(to right, rgba(22, 22, 22, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(22, 22, 22, 0.045) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    .vis-05-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-block: 24px;
+    }
+
+    .vis-p4-card {
+      background: var(--ah-white);
+      border: 1px solid var(--ah-hairline);
+      border-radius: var(--radius-md);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      gap: 14px;
+      box-shadow: 0 8px 24px rgba(22, 22, 22, 0.04);
+      min-height: 204px;
+    }
+
+    .vis-p4-card strong {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ah-ink);
+      line-height: 1.25;
+    }
+
+    .vis-p4-sub {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ah-muted);
+    }
+
+    .vis-semaforo-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .vis-sem-pill {
+      padding: 6px 8px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--ah-ink);
+      border: 1px solid transparent;
+    }
+
+    .vis-sem-pill--dim {
+      background: var(--ah-paper);
+      color: var(--ah-muted);
+    }
+
+    .vis-sem-pill--ok {
+      background: var(--ah-sage);
+      border-color: rgba(22, 22, 22, 0.16);
+      animation: healthyPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes healthyPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .vis-deck-lines {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .vis-deck-block {
+      height: 12px;
+      border-radius: 3px;
+      background: var(--ah-sand);
+      animation: deckBreath 2.6s ease-in-out infinite;
+    }
+
+    .vis-deck-block:nth-child(even) { background: var(--ah-clay); animation-delay: 0.2s; }
+    .vis-deck-block:nth-child(3n) { background: var(--ah-slate); animation-delay: 0.4s; }
+    .vis-deck-block:last-child { background: var(--ah-ink); animation-delay: 0.6s; }
+
+    @keyframes deckBreath {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+
+    .vis-branch-num {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      line-height: 1;
+      color: var(--ah-ink);
+    }
+
+    .vis-p5-icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--ah-paper);
+      border: 1px solid var(--ah-hairline);
+      color: var(--ah-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .vis-p5-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .vis-p5-desc {
+      font-size: 11.5px;
+      line-height: 1.38;
+      color: var(--ah-muted);
+    }
+
+    /* Palco Interativo Triplo 3-em-1 (Croqui | Modelo 3D | Render Final) */
+    .compare-wrap {
+      margin-top: 48px;
+    }
+
+    .compare-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .compare-head h3 {
+      margin: 6px 0 0;
+      font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+      letter-spacing: -0.025em;
+    }
+
+    .triple-controls {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--ah-white);
+      border: 1px solid var(--ah-hairline);
+      box-shadow: var(--shadow-card);
+    }
+
+    .triple-pill {
+      border: none;
+      background: transparent;
+      color: var(--ah-muted);
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .triple-pill:hover {
+      color: var(--ah-ink);
+    }
+
+    .triple-pill.is-active {
+      background: var(--ah-ink);
+      color: var(--ah-paper);
+    }
+
+    .triple-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(22, 22, 22, 0.16);
+      background: var(--ah-paper);
+      user-select: none;
+      touch-action: pan-y;
+      --split1: 33.333%;
+      --split2: 66.667%;
+      box-shadow: 0 20px 54px rgba(22, 22, 22, 0.1);
+    }
+
+    .triple-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .triple-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .triple-layer--render {
+      z-index: 1;
+    }
+
+    .triple-layer--skp {
+      z-index: 2;
+      clip-path: inset(0 calc(100% - var(--split2)) 0 var(--split1));
+    }
+
+    .triple-layer--croqui {
+      z-index: 3;
+      clip-path: inset(0 calc(100% - var(--split1)) 0 0);
+    }
+
+    .triple-label {
+      position: absolute;
+      bottom: 18px;
+      z-index: 4;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ah-ink);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-pill);
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+
+    .triple-label--1 {
+      left: 18px;
+    }
+
+    .triple-label--2 {
+      left: calc((var(--split1) + var(--split2)) / 2);
+      transform: translateX(-50%);
+    }
+
+    .triple-label--3 {
+      right: 18px;
+    }
+
+    .triple-label.is-hidden {
+      opacity: 0;
+    }
+
+    .triple-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--ah-white);
+      z-index: 5;
+      pointer-events: none;
+      transform: translateX(-50%);
+      box-shadow: 0 0 0 1px rgba(22, 22, 22, 0.2), 0 0 16px rgba(22, 22, 22, 0.22);
+      transition: opacity 0.2s ease;
+    }
+
+    .triple-divider--1 { left: var(--split1); }
+    .triple-divider--2 { left: var(--split2); }
+
+    .triple-handle {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--ah-white);
+      color: var(--ah-ink);
+      border: 1px solid rgba(22, 22, 22, 0.24);
+      box-shadow: 0 6px 20px rgba(22, 22, 22, 0.24);
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: ew-resize;
+      touch-action: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.2s ease;
+    }
+
+    .triple-handle:hover,
+    .triple-handle.is-dragging {
+      transform: translate(-50%, -50%) scale(1.08);
+      box-shadow: 0 10px 26px rgba(22, 22, 22, 0.3);
+    }
+
+    .triple-handle--1 { left: var(--split1); }
+    .triple-handle--2 { left: var(--split2); }
+
+    .triple-is-collapsed {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .compare-foot-hint {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ah-muted);
+    }
+
+    /* 04. CUSTO DO FAD VS ESTUDIO HIBRIDO */
+    .fad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .fad-card {
+      background: var(--ah-white);
+      border: 1px solid var(--ah-hairline);
+      border-radius: var(--radius-md);
+      padding: 28px;
+    }
+
+    .fad-card-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ah-muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 14px;
+    }
+
+    .fad-card h3 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .fad-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ah-muted);
+      line-height: 1.6;
+    }
+
+    .diagram-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .diagram-box {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--ah-hairline);
+      padding: 26px;
+      background: var(--ah-surface);
+    }
+
+    .diagram-box--ink {
+      background: var(--ah-ink);
+      color: var(--ah-paper);
+      border-color: var(--ah-ink);
+    }
+
+    .diagram-box figcaption {
+      margin-top: 14px;
+      font-size: 13.5px;
+      color: var(--ah-muted);
+    }
+
+    .diagram-box--ink figcaption {
+      color: rgba(244, 241, 234, 0.72);
+    }
+
+    .diagram-box figure {
+      margin: 0;
+    }
+
+    /* 05. TESE E REGRA CORINGA */
+    .coringa-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .coringa-seal {
+      width: 68px;
+      height: auto;
+      opacity: 0.88;
+      flex-shrink: 0;
+    }
+
+    .coringa-quote {
+      border-left: 2px solid var(--ah-paper);
+      padding-left: 24px;
+      margin: 0 0 40px;
+      max-width: 780px;
+    }
+
+    .coringa-quote p {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      line-height: 1.18;
+      color: var(--ah-paper);
+    }
+
+    .coringa-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .coringa-card {
+      padding: 28px;
+      border-radius: var(--radius-md);
+      background: rgba(244, 241, 234, 0.05);
+      border: 1px solid rgba(244, 241, 234, 0.16);
+    }
+
+    .coringa-card h3 {
+      margin: 10px 0 12px;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      color: var(--ah-paper);
+    }
+
+    .coringa-card p {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      color: rgba(244, 241, 234, 0.74);
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-dark {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(244, 241, 234, 0.22);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ah-paper);
+      background: rgba(244, 241, 234, 0.04);
+    }
+
+    .chip-dark--lead {
+      background: var(--ah-paper);
+      color: var(--ah-ink);
+      border-color: var(--ah-paper);
+    }
+
+    /* 06. OS 5 BLOCOS DO SISTEMA (CURADA E MISTERIOSA) */
+    .blocks-stack {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--ah-hairline);
+    }
+
+    .block-row {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1.35fr) minmax(0, 1.45fr) auto;
+      gap: 28px;
+      align-items: start;
+      padding: 32px 10px;
+      border-bottom: 1px solid var(--ah-hairline);
+      transition: background-color 0.2s ease;
+    }
+
+    .block-row:hover {
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .block-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ah-oak);
+      padding-top: 5px;
+    }
+
+    .block-title-col h3 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--ah-ink);
+    }
+
+    .block-title-col p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: var(--ah-muted);
+    }
+
+    .block-benefits {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .block-benefits li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 14px;
+      line-height: 1.48;
+      color: var(--ah-ink);
+    }
+
+    .block-benefits li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 1.5px;
+      background: var(--ah-oak);
+    }
+
+    .block-shift {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ah-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .block-count-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--ah-sand);
+      color: var(--ah-oak);
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .blocks-note {
+      margin-top: 28px;
+      padding: 20px 24px;
+      border-radius: var(--radius-md);
+      background: var(--ah-white);
+      border: 1px solid var(--ah-hairline);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 20px;
+      line-height: 1.4;
+      color: var(--ah-oak);
+      text-align: center;
+    }
+
+    /* 07. ECOSSISTEMA (6 CARDS) */
+    .eco-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .eco-card {
+      background: var(--ah-paper);
+      border: 1px solid var(--ah-hairline);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .eco-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .eco-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ah-muted);
+    }
+
+    .eco-tag {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ah-ink);
+    }
+
+    .eco-tag--sage { background: var(--ah-sage); }
+    .eco-tag--clay { background: var(--ah-clay); }
+    .eco-tag--slate { background: var(--ah-slate); }
+    .eco-tag--sand { background: var(--ah-sand); }
+
+    .eco-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+    }
+
+    .eco-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ah-muted);
+      line-height: 1.55;
+    }
+
+    .eco-meta {
+      padding-top: 14px;
+      border-top: 1px solid var(--ah-hairline);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ah-oak);
+    }
+
+    /* 08. PARA QUEM E / NAO E */
+    .fit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .fit-card {
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      border: 1px solid var(--ah-hairline);
+      background: var(--ah-white);
+    }
+
+    .fit-card--no {
+      background: var(--ah-surface);
+    }
+
+    .fit-card h3 {
+      margin: 10px 0 20px;
+      font-size: 22px;
+      letter-spacing: -0.025em;
+    }
+
+    .fit-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .fit-list li {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr);
+      gap: 12px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ah-ink);
+    }
+
+    .fit-card--no .fit-list li {
+      color: var(--ah-muted);
+    }
+
+    .fit-mark {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      margin-top: 1px;
+    }
+
+    .fit-mark--yes {
+      background: var(--ah-sage);
+      color: var(--ah-ink);
+    }
+
+    .fit-mark--no {
+      background: var(--ah-sand);
+      color: var(--ah-oak);
+    }
+
+    /* 09. SOBRE O AUTOR */
+    .author-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 4.6fr) minmax(0, 7.4fr);
+      gap: 56px;
+      align-items: center;
+    }
+
+    .author-portrait-wrap {
+      margin: 0;
+    }
+
+    .author-portrait {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 15%;
+      border-radius: 18px;
+      border: 1px solid var(--ah-hairline);
+      background-color: #2B2D2C;
+      box-shadow: 0 18px 44px rgba(22, 22, 22, 0.12);
+    }
+
+    .author-caption {
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      color: var(--ah-muted);
+      text-align: center;
+    }
+
+    .author-body h2 {
+      margin: 12px 0 8px;
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+
+    .author-role {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ah-oak);
+      margin: 0 0 22px;
+    }
+
+    .author-body p {
+      margin: 0 0 16px;
+      font-size: 15.5px;
+      color: var(--ah-muted);
+      line-height: 1.7;
+    }
+
+    .author-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--ah-hairline);
+    }
+
+    .author-fact strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.05;
+      color: var(--ah-ink);
+      margin-bottom: 4px;
+    }
+
+    .author-fact span {
+      font-size: 12.5px;
+      color: var(--ah-muted);
+    }
+
+    /* 10. OFERTA (#oferta) */
+    .offer-shell {
+      max-width: 920px;
+      margin-inline: auto;
+      background: var(--ah-white);
+      border: 1px solid var(--ah-ink);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 20px 56px rgba(22, 22, 22, 0.08);
+    }
+
+    .offer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+
+    .offer-left {
+      padding: 40px;
+      border-right: 1px solid var(--ah-hairline);
+    }
+
+    .offer-left h2 {
+      margin: 12px 0 12px;
+      font-size: clamp(1.85rem, 2.8vw, 2.4rem);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .offer-lead {
+      margin: 0 0 24px;
+      font-size: 15px;
+      color: var(--ah-muted);
+    }
+
+    .offer-items {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .offer-items li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      line-height: 1.48;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--ah-hairline);
+    }
+
+    .offer-items li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .offer-bullet {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ah-oak);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .offer-right {
+      padding: 40px 36px;
+      background: var(--ah-surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 26px;
+    }
+
+    .offer-regular {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ah-muted);
+    }
+
+    .offer-price-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ah-ink);
+      margin: 12px 0 6px;
+    }
+
+    .offer-price {
+      font-family: var(--font-sans);
+      font-size: clamp(2.8rem, 4.4vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--ah-cta);
+      margin: 0;
+    }
+
+    .offer-terms {
+      margin: 10px 0 0;
+      font-size: 13.5px;
+      color: var(--ah-muted);
+    }
+
+    .offer-cta-full {
+      width: 100%;
+      padding: 16px 22px;
+      font-size: 15.5px;
+    }
+
+    .guarantee-box {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--ah-paper);
+      border: 1px solid var(--ah-hairline);
+    }
+
+    .guarantee-box strong {
+      display: block;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+
+    .guarantee-box p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ah-muted);
+      line-height: 1.5;
+    }
+
+    /* 11. FAQ */
+    .faq-list {
+      max-width: 860px;
+      margin-inline: auto;
+      border-top: 1px solid var(--ah-hairline);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--ah-hairline);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 22px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      text-align: left;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ah-ink);
+    }
+
+    .faq-plus {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--ah-hairline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 18px;
+      line-height: 1;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .faq-trigger[aria-expanded="true"] .faq-plus {
+      transform: rotate(45deg);
+      background: var(--ah-ink);
+      color: var(--ah-paper);
+      border-color: var(--ah-ink);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 40px 24px 4px;
+      font-size: 15px;
+      color: var(--ah-muted);
+      line-height: 1.65;
+    }
+
+    .faq-answer.is-open {
+      display: block;
+    }
+
+    /* 12. FOOTER */
+    .site-footer {
+      border-top: 1px solid var(--ah-hairline);
+      background: var(--ah-paper);
+      padding-block: 56px 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
+      gap: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--ah-hairline);
+    }
+
+    .footer-logo {
+      width: 112px;
+      height: auto;
+      margin-bottom: 14px;
+    }
+
+    .footer-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ah-muted);
+      max-width: 320px;
+      line-height: 1.55;
+    }
+
+    .footer-col h4 {
+      margin: 0 0 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ah-muted);
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 14px;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ah-muted);
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .section-head,
+      .author-grid,
+      .offer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-vsl-frame {
+        aspect-ratio: 16 / 9;
+      }
+
+      .expo-slide.is-active {
+        grid-template-columns: 1fr;
+      }
+
+      .expo-visual {
+        border-right: none;
+        border-bottom: 1px solid var(--ah-hairline);
+        min-height: 340px;
+      }
+
+      .vis-02,
+      .vis-03 {
+        min-height: 340px;
+      }
+
+      .expo-synthesis {
+        padding: 32px 28px;
+      }
+
+      .fad-grid,
+      .eco-grid,
+      .diagram-pair,
+      .coringa-grid,
+      .fit-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .block-row {
+        grid-template-columns: 1fr auto;
+        gap: 12px 20px;
+      }
+
+      .block-code {
+        grid-column: 1;
+      }
+
+      .block-count-pill {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .block-title-col,
+      .block-benefits-col {
+        grid-column: 1 / -1;
+      }
+
+      .offer-left {
+        border-right: none;
+        border-bottom: 1px solid var(--ah-hairline);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .coringa-seal {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding-inline: 18px;
+      }
+
+      .section {
+        padding-block: 56px;
+      }
+
+      .hero {
+        padding-block: 24px 48px;
+      }
+
+      .hero-meta {
+        margin-bottom: 16px;
+      }
+
+      .hero-title {
+        margin-bottom: 16px;
+      }
+
+      .hero-sub {
+        font-size: 16px;
+        line-height: 1.52;
+        margin-bottom: 22px;
+      }
+
+      .hero-microcopy {
+        margin-bottom: 20px;
+      }
+
+      .hero-stats {
+        padding-top: 18px;
+      }
+
+      .btn-cta--header {
+        display: none;
+      }
+
+      .hero-ctas {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-stats {
+        gap: 12px;
+      }
+
+      .stat-num {
+        font-size: 26px;
+      }
+
+      .hero-vsl-frame {
+        aspect-ratio: 16 / 9;
+      }
+
+      .hero-vsl-tag {
+        top: 12px;
+        left: 12px;
+        padding: 5px 10px;
+        font-size: 9px;
+      }
+
+      .hero-vsl-play {
+        width: 58px;
+        height: 58px;
+      }
+
+      .hero-vsl-play svg {
+        width: 16px;
+        height: 18px;
+        margin-left: 2px;
+      }
+
+      .hero-vsl-caption {
+        left: 14px;
+        right: 14px;
+        bottom: 12px;
+        font-size: 9.5px;
+      }
+
+      .expo-rail {
+        flex-direction: column;
+      }
+
+      .expo-steps {
+        display: flex;
+        overflow-x: auto;
+        scrollbar-width: none;
+        border-bottom: 1px solid var(--ah-hairline);
+      }
+
+      .expo-steps::-webkit-scrollbar {
+        display: none;
+      }
+
+      .expo-step-btn {
+        flex: 0 0 auto;
+        padding: 14px 14px;
+      }
+
+      .expo-play-toggle {
+        align-self: flex-end;
+        padding: 10px 14px;
+      }
+
+      .expo-stage-wrap {
+        min-height: 0;
+      }
+
+      .expo-slide {
+        min-height: 0;
+      }
+
+      .expo-visual,
+      .vis-02,
+      .vis-03 {
+        min-height: 280px;
+      }
+
+      .vis-01,
+      .vis-04,
+      .vis-05 {
+        padding: 22px 18px;
+      }
+
+      .vis-01-center {
+        flex-direction: column;
+        gap: 12px;
+        margin-block: 16px;
+      }
+
+      .vis-audio-card,
+      .vis-ata-card {
+        width: 100%;
+        padding: 16px;
+      }
+
+      .vis-arrow-svg {
+        transform: rotate(90deg);
+      }
+
+      .vis-swatches-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .vis-04-trio,
+      .vis-05-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-block: 14px;
+      }
+
+      .vis-dark-tile,
+      .vis-p4-card {
+        padding: 16px;
+        min-height: 0;
+        flex-direction: row;
+        text-align: left;
+        justify-content: flex-start;
+      }
+
+      .vis-p4-card--stack {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: left;
+      }
+
+      .vis-eap-card {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        padding: 14px;
+      }
+
+      .expo-synthesis {
+        padding: 26px 20px;
+      }
+
+      .triple-controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .triple-pill {
+        flex: 1;
+        text-align: center;
+        padding: 7px 6px;
+        font-size: 10px;
+      }
+
+      .triple-stage {
+        aspect-ratio: 16 / 9;
+      }
+
+      .triple-handle {
+        width: 34px;
+        height: 34px;
+      }
+
+      .triple-handle svg {
+        width: 14px;
+        height: 14px;
+      }
+
+      .triple-label {
+        bottom: 10px;
+        font-size: 8.5px;
+        padding: 4px 8px;
+      }
+
+      .triple-label--1 { left: 10px; }
+      .triple-label--3 { right: 10px; }
+
+      .vis-02-steps-bar {
+        bottom: 12px;
+        padding: 4px;
+        gap: 3px;
+      }
+
+      .vis-02-stage-pill {
+        font-size: 8.5px;
+        padding: 4px 7px;
+      }
+
+      .offer-left,
+      .offer-right {
+        padding: 26px 22px;
+      }
+
+      .author-facts {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .author-fact strong {
+        font-size: 22px;
+      }
+
+      .blocks-note {
+        font-size: 17px;
+        padding: 18px 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .vis-wave-svg rect,
+      .vis-arrow-line,
+      .vis-ata-line::after,
+      .vis-02-skp,
+      .vis-02-render,
+      .vis-02-seam,
+      .vis-02-stage-pill,
+      .vis-dim-draw,
+      .vis-shield-pulse,
+      .vis-sem-pill--ok,
+      .vis-deck-block,
+      .expo-slide {
+        animation: none !important;
+      }
+      .vis-02-skp {
+        clip-path: inset(0 33.33% 0 33.33%);
+      }
+      .vis-02-render {
+        clip-path: inset(0 0 0 66.67%);
+      }
+      .vis-02-seam {
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 01. HEADER MINIMALISTA (72px) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#topo" class="brand" aria-label="Arquiteto Híbrido, início">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="./assets/logo-positivo-transparente.png" alt="" width="980" height="1120">
+        </span>
+        <span class="brand-name">Arquiteto <em>Híbrido</em></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#exposicao">Exposição</a>
+        <a href="#metodo">O Método</a>
+        <a href="#grade">Os 5 Blocos</a>
+        <a href="#materiais">Ecossistema</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- SUBSTITUIR href PELO LINK DO CHECKOUT HOTMART/KIWIFY -->
+        <a href="#oferta" class="btn-cta btn-cta--header">Turma Fundadora · R$ 697</a>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Abrir menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <nav aria-label="Menu mobile">
+      <a href="#exposicao">Exposição</a>
+      <a href="#metodo">O Método</a>
+      <a href="#grade">Os 5 Blocos</a>
+      <a href="#materiais">Ecossistema</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#oferta" class="btn-cta offer-cta-full">Garantir vaga · R$ 697</a>
+  </div>
+
+  <main id="topo">
+
+    <!-- 02. HERO EDITORIAL UNIVERSAL (5.5 + 6.5) -->
+    <section class="hero ah-arch-grid">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-meta">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="eyebrow">ESCOLA PEREZ ARCHITECTS · BRUNO PEREZ</span>
+            </div>
+
+            <h1 class="hero-title">Um estúdio inteiro operando a partir da sua <em>autoria.</em></h1>
+
+            <p class="hero-sub">
+              <strong>O Sistema Operacional do Estúdio de 1 Pessoa (com Entrega de 10).</strong> Uma metodologia completa de IA para arquitetura, interiores, paisagismo, design e operações criativas que exigem repertório estético, rigor documental e margem real do briefing ao fechamento comercial.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="#oferta" class="btn-cta">Garantir vaga por R$ 697</a>
+              <a href="#exposicao" class="btn-outline">Explorar a Casa Mirante</a>
+            </div>
+            <p class="hero-microcopy">Garantia incondicional de 7 dias · Acesso imediato</p>
+
+            <div class="hero-stats" aria-label="Resumo do sistema">
+              <div>
+                <div class="stat-num">40</div>
+                <div class="stat-label">Aulas práticas em 5 blocos estruturados</div>
+              </div>
+              <div>
+                <div class="stat-num">91</div>
+                <div class="stat-label">Prompts técnicos prontos para adaptar</div>
+              </div>
+              <div>
+                <div class="stat-num">5</div>
+                <div class="stat-label">Viradas da Casa Mirante · <span style="white-space:nowrap;">540&nbsp;m²</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Painel Direito: Espaço Oficial da VSL 16:9 -->
+          <!-- SUBSTITUIR ESTE BLOCO PELO IFRAME/VIDEO DA VSL OFICIAL (WISTIA / VIMEO / YOUTUBE / MP4) -->
+          <figure class="hero-vsl-frame" style="margin:0;">
+            <img src="./assets/casa-mirante-vista-01-render.jpg" alt="Casa Mirante · 540 m², fachada autoral em concreto aparente, madeira e piscina linear voltada para o lago" class="hero-vsl-bg" width="1600" height="900">
+            <div class="hero-vsl-veil" aria-hidden="true"></div>
+
+            <span class="hero-vsl-tag">
+              <span class="hero-vsl-tag-dot" aria-hidden="true"></span>
+              <span>VÍDEO DE APRESENTAÇÃO · 16:9</span>
+            </span>
+
+            <a href="./vsl-preview/index.html" target="_blank" rel="noopener" class="hero-vsl-play" aria-label="Assistir prévia cinética">
+              <svg viewBox="0 0 20 22" fill="currentColor" aria-hidden="true">
+                <path d="M2 1.8l16.5 9.2L2 20.2V1.8z"></path>
+              </svg>
+            </a>
+
+            <figcaption class="hero-vsl-caption">Espaço reservado para a VSL oficial · Casa Mirante · 540 m²</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. EXPOSICAO INTERATIVA: VISUAL, ANIMADA E AUTO-AVANCAVEL -->
+    <section class="section section--surface" id="exposicao">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">01 · EXPOSIÇÃO INTERATIVA</span>
+            <h2 class="section-title">Casa Mirante em<br><em>5 viradas ao vivo.</em></h2>
+          </div>
+          <p class="section-lead">
+            Um único estudo autoral de alto padrão (540 m², encosta voltada para o lago) atravessando os cinco blocos do sistema, do áudio inicial à proposta com margem protegida.
+          </p>
+        </div>
+
+        <div class="expo-player" id="expo-player" aria-roledescription="carousel" aria-label="Exposição interativa da Casa Mirante em cinco etapas">
+          <!-- Barra minimalista em linha com progresso terracota -->
+          <div class="expo-rail">
+            <div class="expo-steps" role="tablist" aria-label="Etapas da Casa Mirante">
+              <button type="button" class="expo-step-btn" role="tab" id="expo-tab-1" aria-selected="true" aria-controls="expo-panel-1" data-index="0">
+                <span class="expo-step-num">01</span>
+                <span class="expo-step-label">Briefing</span>
+                <span class="expo-step-track" aria-hidden="true"><span class="expo-step-fill"></span></span>
+              </button>
+              <button type="button" class="expo-step-btn" role="tab" id="expo-tab-2" aria-selected="false" aria-controls="expo-panel-2" tabindex="-1" data-index="1">
+                <span class="expo-step-num">02</span>
+                <span class="expo-step-label">Visual</span>
+                <span class="expo-step-track" aria-hidden="true"><span class="expo-step-fill"></span></span>
+              </button>
+              <button type="button" class="expo-step-btn" role="tab" id="expo-tab-3" aria-selected="false" aria-controls="expo-panel-3" tabindex="-1" data-index="2">
+                <span class="expo-step-num">03</span>
+                <span class="expo-step-label">Executivo</span>
+                <span class="expo-step-track" aria-hidden="true"><span class="expo-step-fill"></span></span>
+              </button>
+              <button type="button" class="expo-step-btn" role="tab" id="expo-tab-4" aria-selected="false" aria-controls="expo-panel-4" tabindex="-1" data-index="3">
+                <span class="expo-step-num">04</span>
+                <span class="expo-step-label">Obra</span>
+                <span class="expo-step-track" aria-hidden="true"><span class="expo-step-fill"></span></span>
+              </button>
+              <button type="button" class="expo-step-btn" role="tab" id="expo-tab-5" aria-selected="false" aria-controls="expo-panel-5" tabindex="-1" data-index="4">
+                <span class="expo-step-num">05</span>
+                <span class="expo-step-label">Marketing e Vendas</span>
+                <span class="expo-step-track" aria-hidden="true"><span class="expo-step-fill"></span></span>
+              </button>
+            </div>
+
+            <button type="button" class="expo-play-toggle" id="expo-play-toggle" aria-pressed="false" aria-label="Pausar avanço automático">
+              <svg id="expo-toggle-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <rect x="3" y="2" width="3.5" height="12" rx="1"></rect>
+                <rect x="9.5" y="2" width="3.5" height="12" rx="1"></rect>
+              </svg>
+              <span id="expo-toggle-label">Pausar</span>
+            </button>
+          </div>
+
+          <div class="expo-stage-wrap">
+            <!-- ETAPA 01: FUNDACAO E BRIEFING -->
+            <div class="expo-slide is-active" role="tabpanel" id="expo-panel-1" aria-labelledby="expo-tab-1">
+              <div class="expo-visual">
+                <div class="vis-01">
+                  <div class="vis-01-top">
+                    <span>Casa Mirante · 540 m²</span>
+                    <span>Módulo 0 + Pilar 1.1</span>
+                  </div>
+
+                  <div class="vis-01-center" aria-hidden="true">
+                    <div class="vis-audio-card">
+                      <svg class="vis-wave-svg" width="136" height="46" viewBox="0 0 136 46" fill="#161616">
+                        <rect x="4" y="14" width="5" height="18" rx="2.5"></rect>
+                        <rect x="16" y="7" width="5" height="32" rx="2.5"></rect>
+                        <rect x="28" y="12" width="5" height="22" rx="2.5"></rect>
+                        <rect x="40" y="3" width="5" height="40" rx="2.5"></rect>
+                        <rect x="52" y="10" width="5" height="26" rx="2.5"></rect>
+                        <rect x="64" y="5" width="5" height="36" rx="2.5"></rect>
+                        <rect x="76" y="14" width="5" height="18" rx="2.5"></rect>
+                        <rect x="88" y="4" width="5" height="38" rx="2.5"></rect>
+                        <rect x="100" y="11" width="5" height="24" rx="2.5"></rect>
+                        <rect x="112" y="8" width="5" height="30" rx="2.5"></rect>
+                        <rect x="124" y="16" width="5" height="14" rx="2.5"></rect>
+                      </svg>
+                      <span class="eyebrow" style="font-size:9.5px;">Reunião · 04:12</span>
+                    </div>
+
+                    <svg class="vis-arrow-svg" width="52" height="20" viewBox="0 0 52 20" fill="none">
+                      <line x1="2" y1="10" x2="46" y2="10" stroke="rgba(59, 43, 34, 0.24)" stroke-width="1.5"></line>
+                      <line class="vis-arrow-line" x1="2" y1="10" x2="46" y2="10" stroke="currentColor" stroke-width="1.5"></line>
+                      <path d="M40 4l7 6-7 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+
+                    <div class="vis-ata-card">
+                      <div class="vis-ata-head">
+                        <span>ATA ESTRUTURADA</span>
+                        <span>OK</span>
+                      </div>
+                      <div class="vis-ata-line"></div>
+                      <div class="vis-ata-line vis-ata-line--s2"></div>
+                      <div class="vis-ata-line vis-ata-line--s3"></div>
+                      <div class="vis-ata-line vis-ata-line--s4"></div>
+                    </div>
+                  </div>
+
+                  <div class="vis-swatches-bar" aria-label="Paleta cromática da Casa Mirante">
+                    <div class="vis-swatch-chip"><span class="vis-swatch-dot" style="background:#F4F1EA;"></span><span class="vis-swatch-code">#F4F1EA</span></div>
+                    <div class="vis-swatch-chip"><span class="vis-swatch-dot" style="background:#E6DFD3;"></span><span class="vis-swatch-code">#E6DFD3</span></div>
+                    <div class="vis-swatch-chip"><span class="vis-swatch-dot" style="background:#3B2B22;"></span><span class="vis-swatch-code">#3B2B22</span></div>
+                    <div class="vis-swatch-chip"><span class="vis-swatch-dot" style="background:#CFD5CC;"></span><span class="vis-swatch-code">#CFD5CC</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="expo-synthesis">
+                <span class="expo-meta-tag"><span class="expo-meta-dot" aria-hidden="true"></span>BLOCO 01 · FUNDAÇÃO E BRIEFING</span>
+                <h3 class="expo-title">Da fala solta à decisão clara.</h3>
+                <p class="expo-desc">O assistente fixo do estúdio separa cada pedido do áudio e entrega ata limpa com direção material antes do traço.</p>
+
+                <div class="expo-flow-row" aria-label="Fluxo da etapa 01">
+                  <div class="expo-microstep">
+                    <span class="expo-micro-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+                    </span>
+                    <span>Áudio</span>
+                  </div>
+                  <svg class="expo-flow-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+                  <div class="expo-microstep">
+                    <span class="expo-micro-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"></rect><circle cx="12" cy="12" r="3"></circle></svg>
+                    </span>
+                    <span>IA + Método</span>
+                  </div>
+                  <svg class="expo-flow-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+                  <div class="expo-microstep">
+                    <span class="expo-micro-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+                    </span>
+                    <span>Ata &amp; Conceito</span>
+                  </div>
+                </div>
+                <div class="expo-slide-foot">
+                  <span>01 / 05</span>
+                  <span>LAGO · ENCOSTA · CONCRETO</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ETAPA 02: CONCEITO, 3D E VISUAL -->
+            <div class="expo-slide" role="tabpanel" id="expo-panel-2" aria-labelledby="expo-tab-2">
+              <div class="expo-visual">
+                <div class="vis-02">
+                  <img src="./assets/casa-mirante-vista-01-croqui.jpg" alt="Croqui autoral em traço preto da Casa Mirante" class="vis-02-croqui" width="1600" height="900">
+                  <img src="./assets/casa-mirante-vista-01-skp.jpg" alt="Modelo 3D da Casa Mirante com volumetria e materiais" class="vis-02-skp" width="1600" height="900">
+                  <img src="./assets/casa-mirante-vista-01-render.jpg" alt="Render editorial final da Casa Mirante junto ao lago" class="vis-02-render" width="1600" height="900">
+                  <div class="vis-02-seam" aria-hidden="true"></div>
+                  <svg class="vis-02-dims" viewBox="0 0 740 440" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                    <line class="vis-dim-draw" x1="80" y1="56" x2="660" y2="56" stroke="rgba(255,255,255,0.68)" stroke-width="1"></line>
+                    <line x1="80" y1="48" x2="80" y2="64" stroke="rgba(255,255,255,0.68)" stroke-width="1"></line>
+                    <line x1="660" y1="48" x2="660" y2="64" stroke="rgba(255,255,255,0.68)" stroke-width="1"></line>
+                    <line class="vis-dim-draw" x1="684" y1="90" x2="684" y2="380" stroke="rgba(255,255,255,0.64)" stroke-width="1"></line>
+                    <line x1="676" y1="90" x2="692" y2="90" stroke="rgba(255,255,255,0.64)" stroke-width="1"></line>
+                    <line x1="676" y1="380" x2="692" y2="380" stroke="rgba(255,255,255,0.64)" stroke-width="1"></line>
+                  </svg>
+                  <span class="vis-corner-pill vis-corner-pill--left">Vista 01 · Alinhada</span>
+                  <div class="vis-02-steps-bar" aria-hidden="true">
+                    <span class="vis-02-stage-pill vis-02-stage-pill--1">Croqui</span>
+                    <span class="vis-02-stage-pill vis-02-stage-pill--2">Modelo 3D</span>
+                    <span class="vis-02-stage-pill vis-02-stage-pill--3">Render</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="expo-synthesis">
+                <span class="expo-meta-tag"><span class="expo-meta-dot" aria-hidden="true"></span>BLOCO 02 · CONCEITO, 3D E VISUAL</span>
+                <h3 class="expo-title">Fidelidade ao seu traço, escala de estúdio.</h3>
+                <p class="expo-desc">Croquis e modelos viram estudos de luz, imagem editorial e movimento sem descaracterizar sua geometria original.</p>
+
+                <div class="expo-flow-row" aria-label="Fluxo da etapa 02">
+                  <div class="expo-microstep">
+                    <span class="expo-micro-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+                    </span>
+                    <span>Croqui</span>
+                  </div>
+                  <svg class="expo-flow-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+                  <div class="expo-microstep">
+                    <span class="expo-micro-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    </span>
+                    <span>Luz &amp; PBR</span>
+                  </div>
+                  <svg class="expo-flow-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+                  <div class="expo-microstep">
+                    <span class="expo-micro-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.5"></circle><path d="m21 15-5-5L5 19"></path></svg>
+                    </span>
+                    <span>Render &amp; Vídeo</span>
+                  </div>
+                </div>
+                <div class="expo-slide-foot">
+                  <span>02 / 05</span>
+                  <span>PILAR 1.2 + 1.3</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ETAPA 03: EXECUTIVO E ORCAMENTO -->
+            <div class="expo-slide" role="tabpanel" id="expo-panel-3" aria-labelledby="expo-tab-3">
+              <div class="expo-visual">
+                <div class="vis-03">
+                  <img src="./assets/casa-mirante-fachada-lateral.jpg" alt="Fachada frontal da Casa Mirante com dois pátios rebaixados e três taludes paisagísticos" width="1600" height="900">
+                  <div class="vis-03-scrim" aria-hidden="true"></div>
+                  <span class="vis-corner-pill vis-corner-pill--right">10 disciplinas</span>
+
+                  <div class="vis-eap-card">
+                    <div class="vis-eap-head">
+                      <span>EAP · Casa Mirante · 540 m²</span>
+                      <span>3 cenários</span>
+                    </div>
+                    <div class="vis-eap-bars">
+                      <div class="vis-eap-row">
+                        <span class="vis-eap-label">Econômico</span>
+                        <div class="vis-eap-track"><div class="vis-eap-bar" style="width:58%;background:#CFD3D6;"></div></div>
+                      </div>
+                      <div class="vis-eap-row">
+                        <span class="vis-eap-label">Médio</span>
+                        <div class="vis-eap-track"><div class="vis-eap-bar" style="width:76%;background:#CFD5CC;"></div></div>
+                      </div>
+                      <div class="vis-eap-row">
+                        <span class="vis-eap-label">Alto</span>
+                        <div class="vis-eap-track"><div class="vis-eap-bar" style="width:94%;background:#3B2B22;"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="expo-synthesis">
+                <span class="expo-meta-tag"><span class="expo-meta-dot" aria-hidden="true"></span>BLOCO 03 · EXECUTIVO E ORÇAMENTO</span>
+                <h3 class="expo-title">Rigor técnico com custo previsível.</h3>
+                <p class="expo-desc">Quantitativos, memoriais e comparativos de fornecedores em fórmulas auditáveis para aprovar o padrão construtivo com segurança.</p>
+
+                <div class="expo-flow-row" aria-label="Fluxo da etapa 03">
+                  <div class="expo-microstep">
+                    <span class="expo-micro-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                    </span>
+                    <span>Modelo</span>
+                  </div>
+                  <svg class="expo-flow-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+                  <div class="expo-microstep">
+                    <span class="expo-micro-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    </span>
+                    <span>EAP Viva</span>
+                  </div>
+                  <svg class="expo-flow-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+                  <div class="expo-microstep">
+                    <span class="expo-micro-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                    </span>
+                    <span>Caderno</span>
+                  </div>
+                </div>
+                <div class="expo-slide-foot">
+                  <span>03 / 05</span>
+                  <span>PILAR 2.1 + 2.2</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ETAPA 04: NORMAS, CONTRATO E OBRA -->
+            <div class="expo-slide" role="tabpanel" id="expo-panel-4" aria-labelledby="expo-tab-4">
+              <div class="expo-visual expo-visual--dark">
+                <div class="vis-04">
+                  <div class="vis-04-top">
+                    <span class="eyebrow" style="color:rgba(244,241,234,0.62);">BLINDAGEM &amp; CAMPO</span>
+                    <span class="vis-04-logo-mark" aria-hidden="true">
+                      <img src="./assets/logo-negativo-transparente.png" alt="" width="980" height="1120">
+                    </span>
+                  </div>
+
+                  <div class="vis-04-trio">
+                    <div class="vis-dark-tile">
+                      <svg class="vis-shield-pulse" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M24 5L9 11v12c0 10.5 6.4 17.8 15 20 8.6-2.2 15-9.5 15-20V11L24 5Z"></path>
+                        <path d="M17.5 24l4.5 4.5 9-9" stroke-linecap="round" stroke-linejoin="round"></path>
+                      </svg>
+                      <div>
+                        <strong>Contrato</strong><br>
+                        <span>Revisão jurídica</span>
+                      </div>
+                    </div>
+
+                    <div class="vis-dark-tile">
+                      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path d="M11 7h20l8 8v26a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"></path>
+                        <polyline points="31 7 31 15 39 15"></polyline>
+                        <line x1="15" y1="24" x2="33" y2="24"></line>
+                        <line x1="15" y1="31" x2="27" y2="31"></line>
+                      </svg>
+                      <div>
+                        <strong>NotebookLM</strong><br>
+                        <span>Norma citada</span>
+                      </div>
+                    </div>
+
+                    <div class="vis-dark-tile">
+                      <svg class="vis-wave-svg" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">
+                        <rect x="6" y="18" width="4" height="12" rx="2"></rect>
+                        <rect x="14" y="10" width="4" height="28" rx="2"></rect>
+                        <rect x="22" y="6" width="4" height="36" rx="2"></rect>
+                        <rect x="30" y="13" width="4" height="22" rx="2"></rect>
+                        <rect x="38" y="18" width="4" height="12" rx="2"></rect>
+                      </svg>
+                      <div>
+                        <strong>03:00</strong><br>
+                        <span>Visita de obra</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="vis-04-foot">
+                    <span>Base fechada · Página citada</span>
+                    <span>Pilar 2.3 + Pilar 3</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="expo-synthesis">
+                <span class="expo-meta-tag"><span class="expo-meta-dot" aria-hidden="true"></span>BLOCO 04 · NORMAS, CONTRATO E OBRA</span>
+                <h3 class="expo-title">Proteção real antes e durante a obra.</h3>
+                <p class="expo-desc">Consultas normativas em base fechada, anexos prontos para revisão jurídica e diário de campo gerado por voz.</p>
+
+                <div class="expo-flow-row" aria-label="Fluxo da etapa 04">
+                  <div class="expo-microstep">
+                    <span class="expo-micro-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"></path></svg>
+                    </span>
+                    <span>Normas</span>
+                  </div>
+                  <svg class="expo-flow-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+                  <div class="expo-microstep">
+                    <span class="expo-micro-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path></svg>
+                    </span>
+                    <span>Minuta</span>
+                  </div>
+                  <svg class="expo-flow-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+                  <div class="expo-microstep">
+                    <span class="expo-micro-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path></svg>
+                    </span>
+                    <span>Diário PDF</span>
+                  </div>
+                </div>
+                <div class="expo-slide-foot">
+                  <span>04 / 05</span>
+                  <span>CONTRATO · CAMPO · POP</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ETAPA 05: MARKETING, CONTRATOS E VENDAS -->
+            <div class="expo-slide" role="tabpanel" id="expo-panel-5" aria-labelledby="expo-tab-5">
+              <div class="expo-visual">
+                <div class="vis-05">
+                  <div class="vis-01-top">
+                    <span>Pilar 4 completo</span>
+                    <span>Crescimento comercial</span>
+                  </div>
+
+                  <div class="vis-05-grid">
+                    <div class="vis-p4-card">
+                      <span class="vis-p4-sub">Alcance &amp; Redes</span>
+                      <span class="vis-p5-icon-wrap" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M3 11l18-5v12L3 13v-2z"></path>
+                          <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+                        </svg>
+                      </span>
+                      <div class="vis-p5-copy">
+                        <strong>Marketing &amp; Mídias</strong>
+                        <span class="vis-p5-desc">Prospecção ativa de clientes</span>
+                      </div>
+                    </div>
+
+                    <div class="vis-p4-card vis-p4-card--stack">
+                      <span class="vis-p4-sub">11 Abas Vivas</span>
+                      <div class="vis-semaforo-stack">
+                        <span class="vis-sem-pill vis-sem-pill--dim">PISO</span>
+                        <span class="vis-sem-pill vis-sem-pill--ok">MARGEM SAUDÁVEL</span>
+                        <span class="vis-sem-pill vis-sem-pill--dim">ALVO</span>
+                      </div>
+                      <div class="vis-p5-copy">
+                        <strong>Hub de Cálculos</strong>
+                        <span class="vis-p5-desc">Cálculo real de honorários</span>
+                      </div>
+                    </div>
+
+                    <div class="vis-p4-card">
+                      <span class="vis-p4-sub">Apresentação</span>
+                      <span class="vis-p5-icon-wrap" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                          <polyline points="14 2 14 8 20 8"></polyline>
+                          <line x1="8" y1="13" x2="16" y2="13"></line>
+                          <line x1="8" y1="17" x2="13" y2="17"></line>
+                        </svg>
+                      </span>
+                      <div class="vis-p5-copy">
+                        <strong>Contratos &amp; Decks</strong>
+                        <span class="vis-p5-desc">Apresentação comercial forte</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="vis-01-top">
+                    <span>Da prospecção ao contrato assinado</span>
+                    <span>Pilar 4</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="expo-synthesis">
+                <span class="expo-meta-tag"><span class="expo-meta-dot" aria-hidden="true"></span>BLOCO 05 · MARKETING, CONTRATOS E VENDAS</span>
+                <h3 class="expo-title">Prospecção previsível e propostas que <em>fecham.</em></h3>
+                <p class="expo-desc">Estruture marketing, mídias sociais, contratos, apresentações comerciais e precificação real pelo Hub de Cálculos.</p>
+
+                <div class="expo-flow-row" aria-label="Fluxo da etapa 05">
+                  <div class="expo-microstep">
+                    <span class="expo-micro-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l18-5v12L3 13v-2z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg>
+                    </span>
+                    <span>Marketing</span>
+                  </div>
+                  <svg class="expo-flow-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+                  <div class="expo-microstep">
+                    <span class="expo-micro-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="16" x2="12" y2="16"></line></svg>
+                    </span>
+                    <span>Hub de Cálculos</span>
+                  </div>
+                  <svg class="expo-flow-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+                  <div class="expo-microstep">
+                    <span class="expo-micro-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="m9 15 2 2 4-4"></path></svg>
+                    </span>
+                    <span>Contrato Fechado</span>
+                  </div>
+                </div>
+                <div class="expo-slide-foot">
+                  <span>05 / 05</span>
+                  <span>PILAR 4 COMPLETO</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PALCO INTERATIVO TRIPLO 3-EM-1: CROQUI | MODELO 3D | RENDER FINAL -->
+        <div class="compare-wrap" id="comparacao">
+          <div class="compare-head">
+            <div>
+              <span class="eyebrow">COMPARAÇÃO VISUAL</span>
+              <h3>Croqui, Modelo 3D e Render Final alinhados</h3>
+            </div>
+
+            <div class="triple-controls" role="group" aria-label="Selecionar visualização da Casa Mirante">
+              <button type="button" class="triple-pill is-active" data-triple-preset="3em1" aria-pressed="true">3 em 1</button>
+              <button type="button" class="triple-pill" data-triple-preset="croqui" aria-pressed="false">Croqui</button>
+              <button type="button" class="triple-pill" data-triple-preset="skp" aria-pressed="false">Modelo 3D</button>
+              <button type="button" class="triple-pill" data-triple-preset="render" aria-pressed="false">Render Final</button>
+            </div>
+          </div>
+
+          <div class="triple-stage" id="triple-stage">
+            <div class="triple-layer triple-layer--render">
+              <img src="./assets/casa-mirante-vista-01-render.jpg" alt="Casa Mirante · Render final fotográfico voltado para o lago" class="triple-img" width="1600" height="900">
+            </div>
+
+            <div class="triple-layer triple-layer--skp">
+              <img src="./assets/casa-mirante-vista-01-skp.jpg" alt="Casa Mirante · Modelo 3D com volumetria e materiais" class="triple-img" width="1600" height="900">
+            </div>
+
+            <div class="triple-layer triple-layer--croqui">
+              <img src="./assets/casa-mirante-vista-01-croqui.jpg" alt="Casa Mirante · Croqui autoral inicial em traço preto" class="triple-img" width="1600" height="900">
+            </div>
+
+            <span class="triple-label triple-label--1" id="triple-label-1">01 · Croqui</span>
+            <span class="triple-label triple-label--2" id="triple-label-2">02 · Modelo 3D</span>
+            <span class="triple-label triple-label--3" id="triple-label-3">03 · Render Final</span>
+
+            <div class="triple-divider triple-divider--1" id="triple-divider-1" aria-hidden="true"></div>
+            <div class="triple-divider triple-divider--2" id="triple-divider-2" aria-hidden="true"></div>
+
+            <button type="button" class="triple-handle triple-handle--1" id="triple-handle-1" role="slider" aria-label="Ajustar divisória entre Croqui e Modelo 3D" aria-valuemin="0" aria-valuemax="92" aria-valuenow="33" tabindex="0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 6l-6 6 6 6"></path>
+                <path d="M15 6l6 6-6 6"></path>
+              </svg>
+            </button>
+
+            <button type="button" class="triple-handle triple-handle--2" id="triple-handle-2" role="slider" aria-label="Ajustar divisória entre Modelo 3D e Render Final" aria-valuemin="8" aria-valuemax="100" aria-valuenow="67" tabindex="0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 6l-6 6 6 6"></path>
+                <path d="M15 6l6 6-6 6"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="compare-foot-hint">
+            <span>Arraste as duas divisórias verticais para comparar cada camada pixel a pixel.</span>
+            <span>Casa Mirante · 540 m² · Vista 01 (1600×900)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. O CUSTO DO FAD VS ESTUDIO HIBRIDO -->
+    <section class="section section--white" id="metodo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">02 · O DIAGNÓSTICO</span>
+            <h2 class="section-title">Por que usar IA solta continua <em>custando caro.</em></h2>
+          </div>
+          <p class="section-lead">
+            O problema raramente está na falta de ferramenta. Ele mora no <strong>FAD (Fluxo de Ações Desconectadas)</strong>: testar comandos isolados enquanto a operação real do estúdio segue lenta, manual e dependente da sua memória.
+          </p>
+        </div>
+
+        <div class="fad-grid">
+          <article class="fad-card">
+            <div class="fad-card-num">GARGALO 01</div>
+            <h3>Tempo autoral engolido pelo operacional</h3>
+            <p>Quem cria passa mais horas formatando atas, comparando orçamentos, revisando cláusulas e montando apresentações do que desenhando e pensando o projeto com calma.</p>
+          </article>
+          <article class="fad-card">
+            <div class="fad-card-num">GARGALO 02</div>
+            <h3>IA genérica que apaga sua identidade</h3>
+            <p>Sem assistentes fixos e uma direção editorial clara do estúdio, todo texto e toda imagem saem com cara padronizada, forçando você a refazer o trabalho duas vezes.</p>
+          </article>
+          <article class="fad-card">
+            <div class="fad-card-num">GARGALO 03</div>
+            <h3>Etapas desconectadas do briefing à venda</h3>
+            <p>Decisões tomadas na reunião se perdem antes do executivo, a norma fica fora da consulta e a proposta comercial não reflete o esforço técnico real do estúdio.</p>
+          </article>
+        </div>
+
+        <div class="diagram-pair">
+          <div class="diagram-box">
+            <figure>
+              <svg viewBox="0 0 460 150" fill="none" style="width:100%;height:auto;" aria-label="Diagrama de Fluxo de Ações Desconectadas">
+                <circle cx="52" cy="40" r="16" fill="#E6DFD3" stroke="#3B2B22"></circle>
+                <circle cx="152" cy="108" r="16" fill="#E6DFD3" stroke="#3B2B22"></circle>
+                <circle cx="242" cy="36" r="16" fill="#E6DFD3" stroke="#3B2B22"></circle>
+                <circle cx="328" cy="112" r="16" fill="#E6DFD3" stroke="#3B2B22"></circle>
+                <circle cx="408" cy="48" r="16" fill="#E6DFD3" stroke="#3B2B22"></circle>
+                <path d="M68 44 Q112 72 136 100" stroke="#5A5650" stroke-dasharray="4 4"></path>
+                <path d="M226 40 Q188 18 164 94" stroke="#5A5650" stroke-dasharray="4 4"></path>
+                <path d="M312 108 Q284 74 256 46" stroke="#5A5650" stroke-dasharray="4 4"></path>
+                <path d="M342 104 Q376 80 394 60" stroke="#5A5650" stroke-dasharray="4 4"></path>
+                <text x="26" y="74" font-family="JetBrains Mono, monospace" font-size="9" fill="#3B2B22">REUNIÃO</text>
+                <text x="125" y="138" font-family="JetBrains Mono, monospace" font-size="9" fill="#3B2B22">CHAT SOLTO</text>
+                <text x="218" y="14" font-family="JetBrains Mono, monospace" font-size="9" fill="#3B2B22">PLANILHA</text>
+                <text x="308" y="142" font-family="JetBrains Mono, monospace" font-size="9" fill="#3B2B22">OBRA</text>
+                <text x="380" y="24" font-family="JetBrains Mono, monospace" font-size="9" fill="#3B2B22">PROPOSTA</text>
+              </svg>
+              <figcaption><strong>FAD (Fluxo de Ações Desconectadas):</strong> cada entrega exige reconstruir contexto manualmente em ferramentas isoladas.</figcaption>
+            </figure>
+          </div>
+
+          <div class="diagram-box diagram-box--ink">
+            <figure>
+              <svg viewBox="0 0 460 150" fill="none" style="width:100%;height:auto;" aria-label="Diagrama de Sistema Híbrido conectado">
+                <line x1="48" y1="74" x2="412" y2="74" stroke="#F4F1EA" stroke-width="1.5"></line>
+                <rect x="24" y="54" width="48" height="40" rx="6" fill="#F4F1EA"></rect>
+                <rect x="115" y="54" width="48" height="40" rx="6" fill="#CFD5CC"></rect>
+                <rect x="206" y="54" width="48" height="40" rx="6" fill="#D8C7BA"></rect>
+                <rect x="297" y="54" width="48" height="40" rx="6" fill="#CFD3D6"></rect>
+                <rect x="388" y="54" width="48" height="40" rx="6" fill="#F4F1EA"></rect>
+                <text x="41" y="78" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#161616">01</text>
+                <text x="132" y="78" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#161616">02</text>
+                <text x="223" y="78" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#161616">03</text>
+                <text x="314" y="78" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#161616">04</text>
+                <text x="405" y="78" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#161616">05</text>
+                <text x="24" y="118" font-family="JetBrains Mono, monospace" font-size="9" fill="#F4F1EA">BRIEFING</text>
+                <text x="116" y="118" font-family="JetBrains Mono, monospace" font-size="9" fill="#F4F1EA">VISUAL</text>
+                <text x="203" y="118" font-family="JetBrains Mono, monospace" font-size="9" fill="#F4F1EA">EXECUTIVO</text>
+                <text x="307" y="118" font-family="JetBrains Mono, monospace" font-size="9" fill="#F4F1EA">OBRA</text>
+                <text x="394" y="118" font-family="JetBrains Mono, monospace" font-size="9" fill="#F4F1EA">VENDA</text>
+                <text x="148" y="30" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#D8C7BA">AUTORIA HUMANA · BASE ÚNICA DO ESTÚDIO</text>
+              </svg>
+              <figcaption><strong>Sistema Híbrido:</strong> uma espinha dorsal editorial liga dados, repertório estético e entrega final com padrão replicável.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. A TESE E A REGRA CORINGA -->
+    <section class="section section--ink">
+      <div class="container">
+        <div class="coringa-head">
+          <div>
+            <span class="eyebrow">03 · A TESE &amp; A REGRA CORINGA</span>
+            <h2 class="section-title" style="margin-bottom:0;">Método agnóstico de software e de <em>modelo de IA.</em></h2>
+          </div>
+          <img src="./assets/logo-negativo-transparente.png" alt="Marca Arquiteto Híbrido" class="coringa-seal" width="980" height="1120">
+        </div>
+
+        <blockquote class="coringa-quote">
+          <p>“Autoria humana com multiplicação tecnológica. Ferramentas mudam toda estação; critério de projeto, estrutura documental e capacidade de decisão permanecem.”</p>
+        </blockquote>
+
+        <div class="coringa-grid">
+          <article class="coringa-card">
+            <span class="eyebrow" style="color:var(--ah-clay);">QUALQUER FERRAMENTA DE PROJETO</span>
+            <h3>Encaixa no fluxo que você já usa hoje</h3>
+            <p>A lógica do curso independe do seu programa principal de desenho ou modelagem. Os scripts técnicos de automação aparecem como opções adicionais, conforme o software escolhido pelo seu estúdio.</p>
+            <div class="chip-group">
+              <span class="chip-dark chip-dark--lead">Interiores e Design</span>
+              <span class="chip-dark">SketchUp</span>
+              <span class="chip-dark">Revit</span>
+              <span class="chip-dark">ArchiCAD</span>
+              <span class="chip-dark">Rhino</span>
+              <span class="chip-dark">CAD</span>
+            </div>
+          </article>
+
+          <article class="coringa-card">
+            <span class="eyebrow" style="color:var(--ah-sage);">QUALQUER INTELIGÊNCIA ARTIFICIAL</span>
+            <h3>Padrão Google nas aulas + compatibilidade coringa</h3>
+            <p>As aulas demonstram um ecossistema enxuto e integrado dentro do Google (Gemini, Antigravity, Google AI Studio, Nano Banana, Flow/Veo, Google Omni, NotebookLM e Workspace), com estrutura que funciona igual em outras IAs.</p>
+            <div class="chip-group">
+              <span class="chip-dark chip-dark--lead">Ecossistema Google</span>
+              <span class="chip-dark">OpenAI</span>
+              <span class="chip-dark">Claude</span>
+              <span class="chip-dark">Grok</span>
+              <span class="chip-dark">Muse</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. OS 5 BLOCOS DO SISTEMA (CURADA, BENEFICIO-LED E MISTERIOSA) -->
+    <section class="section" id="grade">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">04 · OS 5 BLOCOS DO SISTEMA</span>
+            <h2 class="section-title">Arquitetura completa em<br><em>5 blocos conectados.</em></h2>
+          </div>
+          <p class="section-lead">
+            Cada bloco resolve uma frente crítica do estúdio com método claro, entregáveis prontos e independência de software.
+          </p>
+        </div>
+
+        <div class="blocks-stack">
+          <article class="block-row">
+            <span class="block-code">BLOCO 00</span>
+            <div class="block-title-col">
+              <h3>A Fundação</h3>
+              <p>Como encerrar o improviso com ferramentas soltas e construir o núcleo fixo de inteligência do escritório.</p>
+            </div>
+            <div class="block-benefits-col">
+              <ul class="block-benefits">
+                <li>Assistentes fixos que preservam o contexto e a identidade do seu estúdio.</li>
+                <li>Critério para escolher o cenário de IA ideal sem acumular assinaturas.</li>
+              </ul>
+              <p class="block-shift">Na rotina: você para de reexplicar o escritório a cada conversa nova.</p>
+            </div>
+            <span class="block-count-pill">4 aulas</span>
+          </article>
+
+          <article class="block-row">
+            <span class="block-code">BLOCO 01</span>
+            <div class="block-title-col">
+              <h3>Concepção, Espaço e Visualização</h3>
+              <p>Da primeira conversa ao conceito inédito, imagens fiéis ao seu desenho, vídeos com direção de arte e automação 3D opcional sem depender de código manual.</p>
+            </div>
+            <div class="block-benefits-col">
+              <ul class="block-benefits">
+                <li>Briefing e direção estética organizados direto a partir do áudio do cliente.</li>
+                <li>Estudos visuais e filmes curtos que defendem cada decisão do projeto.</li>
+              </ul>
+              <p class="block-shift">Na rotina: aprovações mais rápidas com menos rodadas de revisão.</p>
+            </div>
+            <span class="block-count-pill">15 aulas</span>
+          </article>
+
+          <article class="block-row">
+            <span class="block-code">BLOCO 02</span>
+            <div class="block-title-col">
+              <h3>Executivo, Custos e Precisão Normativa</h3>
+              <p>Documentação técnica completa, estimativas financeiras previsíveis e consultas normativas com base fechada e citação de página.</p>
+            </div>
+            <div class="block-benefits-col">
+              <ul class="block-benefits">
+                <li>Memoriais, quantitativos e comparativos prontos para auditoria financeira.</li>
+                <li>Checagem normativa ancorada apenas nos documentos oficiais carregados.</li>
+              </ul>
+              <p class="block-shift">Na rotina: decisões técnicas e orçamentos claros antes de ir ao canteiro.</p>
+            </div>
+            <span class="block-count-pill">8 aulas</span>
+          </article>
+
+          <article class="block-row">
+            <span class="block-code">BLOCO 03</span>
+            <div class="block-title-col">
+              <h3>Blindagem, Obra e Operação</h3>
+              <p>Contratos preparados para revisão jurídica, acompanhamento de campo ágil e processos internos que funcionam fora da sua memória.</p>
+            </div>
+            <div class="block-benefits-col">
+              <ul class="block-benefits">
+                <li>Escopo, aditivos e comunicações difíceis conduzidos com firmeza documental.</li>
+                <li>Relatórios de visita e checklists prontos para delegar com consistência.</li>
+              </ul>
+              <p class="block-shift">Na rotina: menos ruído em obra e uma operação leve de acompanhar.</p>
+            </div>
+            <span class="block-count-pill">6 aulas</span>
+          </article>
+
+          <article class="block-row">
+            <span class="block-code">BLOCO 04</span>
+            <div class="block-title-col">
+              <h3>Marketing, Contratos e Fechamento</h3>
+              <p>Marketing, mídias sociais e prospecção ativa unidos a contratos sólidos, apresentações comerciais e precificação real pelo Hub de Cálculos (11 abas).</p>
+            </div>
+            <div class="block-benefits-col">
+              <ul class="block-benefits">
+                <li>Prospecção previsível com marketing, mídias sociais e posicionamento de alto valor.</li>
+                <li>Contratos, apresentações comerciais e Hub de Cálculos para defender seus honorários com margem protegida.</li>
+              </ul>
+              <p class="block-shift">Na rotina: mais clareza comercial e propostas que fecham com segurança.</p>
+            </div>
+            <span class="block-count-pill">7 aulas</span>
+          </article>
+        </div>
+
+        <p class="blocks-note">
+          40 aulas práticas organizadas em 5 blocos conectados. O mapa completo aula por aula e a biblioteca de 91 comandos são abertos imediatamente dentro do Hub do Aluno.
+        </p>
+      </div>
+    </section>
+
+    <!-- 07. ECOSSISTEMA DO ALUNO (6 CARDS) -->
+    <section class="section section--white" id="materiais">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">05 · ECOSSISTEMA DO ALUNO</span>
+            <h2 class="section-title">Os arquivos prontos para rodar <em>desde o primeiro dia.</em></h2>
+          </div>
+          <p class="section-lead">
+            Nada de montar tudo em folha em branco. Você duplica a estrutura pronta para a pasta do próximo projeto e adapta às convenções do seu próprio estúdio.
+          </p>
+        </div>
+
+        <div class="eco-grid">
+          <article class="eco-card">
+            <div>
+              <div class="eco-top">
+                <span class="eco-num">ASSET 01</span>
+                <span class="eco-tag eco-tag--sage">DUPLICÁVEL</span>
+              </div>
+              <h3 style="margin-top:16px;">Hub do Aluno no Notion</h3>
+              <p>Central organizada com o mapa completo dos 5 blocos, biblioteca filtrável, trilha de implementação 30/60/90 dias e 5 checklists interativos.</p>
+            </div>
+            <div class="eco-meta">ACESSO IMEDIATO · LINK DE DUPLICAÇÃO</div>
+          </article>
+
+          <article class="eco-card">
+            <div>
+              <div class="eco-top">
+                <span class="eco-num">ASSET 02</span>
+                <span class="eco-tag eco-tag--sand">91 COMANDOS</span>
+              </div>
+              <h3 style="margin-top:16px;">Biblioteca Completa de Prompts</h3>
+              <p>Todos os 91 comandos operacionais entregues em Markdown e CSV UTF-8 para filtrar no Notion, Excel ou Google Planilhas.</p>
+            </div>
+            <div class="eco-meta">FORMATO .MD + .CSV · PRONTO PARA COPIAR</div>
+          </article>
+
+          <article class="eco-card">
+            <div>
+              <div class="eco-top">
+                <span class="eco-num">ASSET 03</span>
+                <span class="eco-tag eco-tag--slate">6 ARQUIVOS</span>
+              </div>
+              <h3 style="margin-top:16px;">6 Planilhas .xlsx com Fórmulas Vivas</h3>
+              <p>Hub de Cálculos &amp; Briefings (11 abas, hora técnica, % CUB, m²), Quantitativos e Compras, Orçamento EAP 15 etapas, Comparativo, Cronograma e Painel de Projetos.</p>
+            </div>
+            <div class="eco-meta">COMPATÍVEL COM EXCEL E GOOGLE PLANILHAS</div>
+          </article>
+
+          <article class="eco-card">
+            <div>
+              <div class="eco-top">
+                <span class="eco-num">ASSET 04</span>
+                <span class="eco-tag eco-tag--clay">12 MODELOS</span>
+              </div>
+              <h3 style="margin-top:16px;">12 Modelos .docx Editáveis</h3>
+              <p>Dossiê Editorial do Estúdio, Ata de Briefing, Memorial Descritivo, Checklist Normativo, Anexo Contratual, Aditivos, Relatório de Obra, POP, Onboarding, Plano 90 dias, Proposta 8 Blocos e Roteiro de Decks.</p>
+            </div>
+            <div class="eco-meta">CONVERSÃO 1 CLIQUE PARA GOOGLE DOCS</div>
+          </article>
+
+          <article class="eco-card">
+            <div>
+              <div class="eco-top">
+                <span class="eco-num">ASSET 05</span>
+                <span class="eco-tag eco-tag--slate">OPCIONAL</span>
+              </div>
+              <h3 style="margin-top:16px;">Automação 3D/BIM conforme software</h3>
+              <p>Pacote técnico complementar com scripts Ruby validados, plugin instalável .rbz para SketchUp, scripts Python de apoio para Revit e guia passo a passo de instalação.</p>
+            </div>
+            <div class="eco-meta">USO OPCIONAL · CONFORME SUA FERRAMENTA</div>
+          </article>
+
+          <article class="eco-card">
+            <div>
+              <div class="eco-top">
+                <span class="eco-num">ASSET 06</span>
+                <span class="eco-tag eco-tag--sage">BASE OFICIAL</span>
+              </div>
+              <h3 style="margin-top:16px;">Cadernos NotebookLM + Referência CAU</h3>
+              <p>Guia completo para montar seus 3 cadernos de consulta fechada com citação literal de página, acompanhado de 3 PDFs públicos do CAU/BR como apoio complementar para projetos mais complexos.</p>
+            </div>
+            <div class="eco-meta">CITAÇÃO LITERAL · ZERO INVENÇÃO</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. PARA QUEM E E PARA QUEM NAO E -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">06 · FILTRO DE PERFIL</span>
+            <h2 class="section-title">Clareza sobre quem tira o máximo <em>deste sistema.</em></h2>
+          </div>
+          <p class="section-lead">
+            A arquitetura reúne repertório visual, rigor técnico, contratos e venda no mesmo projeto. Por isso o método serve tanto a estúdios quanto a criativos de outras áreas.
+          </p>
+        </div>
+
+        <div class="fit-grid">
+          <article class="fit-card">
+            <span class="eyebrow">É PARA VOCÊ SE</span>
+            <h3>Para quem busca método, estética e controle</h3>
+            <ul class="fit-list">
+              <li><span class="fit-mark fit-mark--yes" aria-hidden="true">+</span><span>Você é <strong>arquiteto, urbanista, designer de interiores ou paisagista</strong>, independente do software principal usado no estúdio.</span></li>
+              <li><span class="fit-mark fit-mark--yes" aria-hidden="true">+</span><span>Você lidera um escritório pequeno ou opera solo e quer entregar com organização, padronização e margem de estúdio estruturado.</span></li>
+              <li><span class="fit-mark fit-mark--yes" aria-hidden="true">+</span><span>Você é um <strong>profissional criativo fora da arquitetura</strong> (design, direção de arte, consultoria, produção visual) interessado em dominar IA com critério estético e rigor documental.</span></li>
+              <li><span class="fit-mark fit-mark--yes" aria-hidden="true">+</span><span>Você valoriza autoria humana, identidade do estúdio e decisões justificadas antes de automatizar qualquer entrega.</span></li>
+            </ul>
+          </article>
+
+          <article class="fit-card fit-card--no">
+            <span class="eyebrow">NÃO É PARA VOCÊ SE</span>
+            <h3>Para quem espera atalhos automáticos</h3>
+            <ul class="fit-list">
+              <li><span class="fit-mark fit-mark--no" aria-hidden="true">×</span><span>Você procura promessas de projeto pronto em um único clique ou ferramentas que substituam responsabilidade técnica.</span></li>
+              <li><span class="fit-mark fit-mark--no" aria-hidden="true">×</span><span>Você não pretende revisar contratos com advogado, validar normas vigentes ou conferir medidas reais antes da execução.</span></li>
+              <li><span class="fit-mark fit-mark--no" aria-hidden="true">×</span><span>Você busca apenas colecionar novidades passageiras de IA em vez de implantar um sistema operacional contínuo.</span></li>
+              <li><span class="fit-mark fit-mark--no" aria-hidden="true">×</span><span>Você espera acompanhamento individual ao vivo na rotina semanal (esse formato pertence à Mentoria Vértice).</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09. SOBRE O AUTOR -->
+    <section class="section section--surface">
+      <div class="container">
+        <div class="author-grid">
+          <figure class="author-portrait-wrap">
+            <img src="./assets/bruno-perez-retrato.jpg" alt="Bruno Perez, fundador da Escola Perez Architects" class="author-portrait" width="962" height="1200">
+            <figcaption class="author-caption">Bruno Perez · Fundador da Escola Perez Architects</figcaption>
+          </figure>
+
+          <div class="author-body">
+            <span class="eyebrow">07 · SOBRE O AUTOR</span>
+            <h2>Bruno Perez</h2>
+            <p class="author-role">@brunoperez.arq · Escola Perez Architects · FAU Mackenzie</p>
+            <p>
+              Arquiteto formado pela <strong>FAU Mackenzie</strong> com <strong>+19 anos</strong> de prática em projetos residenciais, comerciais e corporativos. À frente da <strong>Perez Architects</strong>, conduz projetos e operações no <strong>Brasil, EUA e Espanha</strong> combinando desenho autoral com processos documentais rigorosos.
+            </p>
+            <p>
+              Educador por trás do <strong>SketchUp Express</strong> e da <strong>Mentoria Vértice</strong>, criou o Arquiteto Híbrido para consolidar o mesmo sistema editorial de IA aplicado diariamente na condução real de clientes, normas, equipes e propostas comerciais.
+            </p>
+
+            <div class="author-facts">
+              <div class="author-fact">
+                <strong>+19</strong>
+                <span>Anos de prática real em arquitetura</span>
+              </div>
+              <div class="author-fact">
+                <strong>3 países</strong>
+                <span>Brasil, EUA e Espanha</span>
+              </div>
+              <div class="author-fact">
+                <strong>FAU</strong>
+                <span>Formação Mackenzie</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. BLOCO DE OFERTA (#oferta) -->
+    <section class="section ah-arch-grid" id="oferta">
+      <div class="container">
+        <div class="offer-shell">
+          <div class="offer-grid">
+            <div class="offer-left">
+              <span class="eyebrow">08 · ACESSO COMPLETO · TURMA FUNDADORA</span>
+              <h2>Arquiteto Híbrido: Sistema Operacional Completo</h2>
+              <p class="offer-lead">Pagamento único para ter as 40 aulas, o Hub duplicável e todo o ecossistema documental no seu estúdio.</p>
+
+              <ul class="offer-items">
+                <li><span class="offer-bullet">01</span><span><strong>40 aulas práticas</strong> organizadas em 5 blocos conectados (guias editoriais completos em PDF).</span></li>
+                <li><span class="offer-bullet">02</span><span><strong>Hub do Aluno no Notion</strong> duplicável com mapa completo, trilha 30/60/90 dias e 5 checklists.</span></li>
+                <li><span class="offer-bullet">03</span><span><strong>Biblioteca com 91 prompts</strong> prontos em Markdown e CSV UTF-8.</span></li>
+                <li><span class="offer-bullet">04</span><span><strong>6 planilhas .xlsx</strong> com fórmulas vivas + Hub de Cálculos &amp; Briefings.</span></li>
+                <li><span class="offer-bullet">05</span><span><strong>12 modelos .docx</strong> editáveis para atas, contratos, obra e propostas.</span></li>
+                <li><span class="offer-bullet">06</span><span><strong>Automação 3D/BIM opcional</strong> (Ruby .rbz + Python Revit) e <strong>guias para NotebookLM</strong> com 3 PDFs públicos do CAU/BR como apoio complementar.</span></li>
+              </ul>
+            </div>
+
+            <div class="offer-right">
+              <div>
+                <p class="offer-regular">Valor regular: <s>R$ 997</s></p>
+                <p class="offer-price-label">Turma Fundadora</p>
+                <p class="offer-price">R$ 697</p>
+                <!-- DEFINIR DATA/LOTE REAL E PARCELAMENTO NA PLATAFORMA ANTES DE PUBLICAR -->
+                <p class="offer-terms">Pagamento único · Acesso imediato após confirmação.</p>
+              </div>
+
+              <div>
+                <!-- SUBSTITUIR href PELO LINK DO CHECKOUT HOTMART/KIWIFY -->
+                <a href="#checkout-pendente" class="btn-cta offer-cta-full">Garantir vaga na Turma Fundadora</a>
+              </div>
+
+              <div class="guarantee-box">
+                <strong>Garantia incondicional de 7 dias</strong>
+                <p>Conforme o Código de Defesa do Consumidor, você pode acessar o Hub, percorrer as aulas e baixar os materiais. Se dentro de 7 dias corridos avaliar que o sistema não faz sentido para o seu momento, devolvemos 100% do valor.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FAQ (8 PERGUNTAS UNIVERSAIS) -->
+    <section class="section section--white" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">09 · PERGUNTAS FREQUENTES</span>
+            <h2 class="section-title">Respostas diretas antes <em>da sua decisão.</em></h2>
+          </div>
+          <p class="section-lead">
+            Dúvidas comuns sobre ferramentas, perfil, tempo de implantação, garantia e diferença em relação aos demais programas da Escola Perez Architects.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-1">
+              <span>Funciona com Revit, ArchiCAD, Rhino ou projetos de interiores?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-1">
+              Sim. Toda a espinha dorsal (briefing, conceito, imagem editorial, vídeo, memoriais, planilhas de custo, normas, contratos, obra, marketing e precificação) é agnóstica de software. No pacote técnico de automação, há scripts opcionais para quem usa SketchUp ou Revit, além de lógica aplicável a qualquer fluxo de interiores, paisagismo e design.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-2">
+              <span>Preciso saber programar?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-2">
+              Não. O sistema ensina a descrever regras técnicas em português claro para gerar e revisar automações com segurança. Além disso, o uso de código é totalmente opcional dentro da sua rotina diária.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-3">
+              <span>Preciso assinar ferramentas caras de IA?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-3">
+              Não é obrigatório começar pagando múltiplas assinaturas. No Bloco 00 (A Fundação), apresentamos três cenários de investimento (gratuito, enxuto e completo) dentro do Ecossistema Google, com alternativas em OpenAI, Claude, Grok e Muse.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-4">
+              <span>Serve para quem não é arquiteto?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-4">
+              Sim. Profissionais criativos, designers, consultores e gestores de pequenos estúdios encontram no Arquiteto Híbrido um sistema completo de organização editorial com IA: briefing estruturado, comunicação com identidade própria, documentação técnica, contratos, gestão e proposta comercial.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-5">
+              <span>Quanto tempo por semana preciso dedicar?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-5">
+              Você pode aplicar em ciclos curtos de 2 a 3 horas por semana, seguindo a trilha 30/60/90 dias incluída no Hub. A primeira vitória operacional acontece logo no início: configurar seu assistente fixo e rodar uma ata de briefing estruturada no próximo atendimento.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-6">
+              <span>Como funciona a garantia de 7 dias?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-6">
+              Você conta com 7 dias corridos de garantia incondicional após a confirmação da inscrição. Caso avalie dentro desse prazo que o método não atende ao seu momento, basta solicitar o reembolso integral pela própria plataforma de pagamento.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-7">
+              <span>Como acesso os materiais e o Hub no Notion?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-7">
+              Assim que o pagamento é confirmado, você recebe por e-mail as instruções para acessar a área do aluno, duplicar o Hub no Notion com um clique e baixar as 40 aulas, os 91 prompts, as 6 planilhas .xlsx, os 12 modelos .docx, o pacote técnico opcional e os cadernos de consulta com apoio complementar do CAU/BR.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-8">
+              <span>Qual a diferença para a Mentoria Vértice?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-8">
+              O Arquiteto Híbrido é um sistema completo em formato autoguiado para implantação no seu próprio ritmo, reunindo as 40 aulas e todo o acervo de arquivos. A Mentoria Vértice é o acompanhamento próximo em grupo reduzido e encontros ao vivo voltado para donos de escritório que desejam direção estratégica individualizada.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 12. RODAPE EDITORIAL -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="./assets/logo-positivo-transparente.png" alt="Arquiteto Híbrido" class="footer-logo" width="980" height="1120">
+          <p class="footer-desc">
+            O Sistema Operacional do Estúdio de 1 Pessoa (com Entrega de 10). Autoria humana com multiplicação tecnológica.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul class="footer-links">
+            <li><a href="#exposicao">Exposição Casa Mirante</a></li>
+            <li><a href="#metodo">O Método</a></li>
+            <li><a href="#grade">Os 5 Blocos</a></li>
+            <li><a href="#materiais">Ecossistema do Aluno</a></li>
+            <li><a href="#oferta">Turma Fundadora</a></li>
+            <li><a href="#faq">Perguntas Frequentes</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Escola Perez Architects</h4>
+          <ul class="footer-links">
+            <li>Bruno Perez · @brunoperez.arq</li>
+            <li>FAU Mackenzie · +19 anos de prática</li>
+            <li>Perez Architects · Brasil, EUA e Espanha</li>
+            <li><a href="./vsl-preview/index.html" target="_blank" rel="noopener">Abrir preview da VSL Cinética</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Arquiteto Híbrido · Escola Perez Architects</span>
+        <span>Casa Mirante · 540 m² é um estudo autoral demonstrativo do método. Resultados variam conforme aplicação e contexto.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Menu mobile */
+      var menuToggle = document.querySelector('.menu-toggle');
+      var drawer = document.getElementById('mobile-drawer');
+      if (menuToggle && drawer) {
+        menuToggle.addEventListener('click', function () {
+          var isOpen = drawer.classList.toggle('is-open');
+          menuToggle.setAttribute('aria-expanded', String(isOpen));
+          drawer.setAttribute('aria-hidden', String(!isOpen));
+        });
+        drawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            drawer.classList.remove('is-open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+            drawer.setAttribute('aria-hidden', 'true');
+          });
+        });
+      }
+
+      /* Exposicao Interativa: Autoplay 6s + Progresso Terracota + Pausa no Hover */
+      var expoPlayer = document.getElementById('expo-player');
+      var stepBtns = Array.prototype.slice.call(document.querySelectorAll('.expo-step-btn'));
+      var stepFills = stepBtns.map(function (b) { return b.querySelector('.expo-step-fill'); });
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.expo-slide'));
+      var playToggle = document.getElementById('expo-play-toggle');
+      var toggleIcon = document.getElementById('expo-toggle-icon');
+      var toggleLabel = document.getElementById('expo-toggle-label');
+
+      var DURATION = 6000;
+      var activeIndex = 0;
+      var elapsed = 0;
+      var lastTs = null;
+      var manualPaused = false;
+      var hoverPaused = false;
+
+      function updateToggleUI() {
+        if (!playToggle || !toggleIcon || !toggleLabel) return;
+        playToggle.setAttribute('aria-pressed', String(manualPaused));
+        playToggle.setAttribute('aria-label', manualPaused ? 'Retomar avanço automático' : 'Pausar avanço automático');
+        toggleLabel.textContent = manualPaused ? 'Retomar' : 'Pausar';
+        toggleIcon.innerHTML = manualPaused
+          ? '<path d="M4 2.5l9.5 5.5L4 13.5V2.5z"></path>'
+          : '<rect x="3" y="2" width="3.5" height="12" rx="1"></rect><rect x="9.5" y="2" width="3.5" height="12" rx="1"></rect>';
+      }
+
+      function renderProgress() {
+        var ratio = Math.max(0, Math.min(1, elapsed / DURATION));
+        stepFills.forEach(function (fill, idx) {
+          if (!fill) return;
+          if (idx === activeIndex) {
+            fill.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+          } else {
+            fill.style.transform = 'scaleX(0)';
+          }
+        });
+      }
+
+      function goToSlide(idx, resetTimer) {
+        activeIndex = (idx + slides.length) % slides.length;
+        stepBtns.forEach(function (btn, i) {
+          var active = i === activeIndex;
+          btn.setAttribute('aria-selected', String(active));
+          btn.setAttribute('tabindex', active ? '0' : '-1');
+        });
+        slides.forEach(function (slide, i) {
+          slide.classList.toggle('is-active', i === activeIndex);
+        });
+        if (resetTimer) {
+          elapsed = 0;
+          lastTs = null;
+        }
+        renderProgress();
+      }
+
+      function tick(ts) {
+        if (lastTs === null) lastTs = ts;
+        var delta = ts - lastTs;
+        lastTs = ts;
+        if (!manualPaused && !hoverPaused) {
+          elapsed += Math.min(delta, 250);
+          if (elapsed >= DURATION) {
+            elapsed = 0;
+            goToSlide(activeIndex + 1, false);
+          } else {
+            renderProgress();
+          }
+        }
+        window.requestAnimationFrame(tick);
+      }
+
+      if (stepBtns.length && slides.length) {
+        stepBtns.forEach(function (btn, idx) {
+          btn.addEventListener('click', function () {
+            goToSlide(idx, true);
+          });
+          btn.addEventListener('keydown', function (e) {
+            var next = null;
+            if (e.key === 'ArrowRight') next = (idx + 1) % stepBtns.length;
+            if (e.key === 'ArrowLeft') next = (idx - 1 + stepBtns.length) % stepBtns.length;
+            if (e.key === 'Home') next = 0;
+            if (e.key === 'End') next = stepBtns.length - 1;
+            if (next !== null) {
+              e.preventDefault();
+              stepBtns[next].focus();
+              goToSlide(next, true);
+            }
+          });
+        });
+
+        if (playToggle) {
+          playToggle.addEventListener('click', function () {
+            manualPaused = !manualPaused;
+            lastTs = null;
+            updateToggleUI();
+          });
+          updateToggleUI();
+        }
+
+        if (expoPlayer) {
+          expoPlayer.addEventListener('mouseenter', function () {
+            hoverPaused = true;
+          });
+          expoPlayer.addEventListener('mouseleave', function () {
+            hoverPaused = false;
+            lastTs = null;
+          });
+        }
+
+        renderProgress();
+        window.requestAnimationFrame(tick);
+      }
+
+      /* Palco Interativo Triplo 3-em-1: Croqui | Modelo 3D | Render Final */
+      var tripleStage = document.getElementById('triple-stage');
+      var handle1 = document.getElementById('triple-handle-1');
+      var handle2 = document.getElementById('triple-handle-2');
+      var divider1 = document.getElementById('triple-divider-1');
+      var divider2 = document.getElementById('triple-divider-2');
+      var label1 = document.getElementById('triple-label-1');
+      var label2 = document.getElementById('triple-label-2');
+      var label3 = document.getElementById('triple-label-3');
+      var presetBtns = Array.prototype.slice.call(document.querySelectorAll('[data-triple-preset]'));
+
+      var PRESETS = {
+        '3em1': [33.333, 66.667],
+        'croqui': [100, 100],
+        'skp': [0, 100],
+        'render': [0, 0]
+      };
+      var MIN_GAP = 8;
+      var s1 = 33.333;
+      var s2 = 66.667;
+      var activePreset = '3em1';
+      var animFrame = null;
+
+      function setPresetBtnState(name) {
+        activePreset = name;
+        presetBtns.forEach(function (btn) {
+          var isMatch = btn.getAttribute('data-triple-preset') === name;
+          btn.classList.toggle('is-active', isMatch);
+          btn.setAttribute('aria-pressed', String(isMatch));
+        });
+      }
+
+      function applySplits(a, b) {
+        s1 = a;
+        s2 = b;
+        if (!tripleStage) return;
+        tripleStage.style.setProperty('--split1', s1.toFixed(3) + '%');
+        tripleStage.style.setProperty('--split2', s2.toFixed(3) + '%');
+
+        if (handle1) {
+          handle1.setAttribute('aria-valuenow', String(Math.round(s1)));
+          handle1.setAttribute('aria-valuemax', String(Math.max(0, Math.round(s2 - MIN_GAP))));
+        }
+        if (handle2) {
+          handle2.setAttribute('aria-valuenow', String(Math.round(s2)));
+          handle2.setAttribute('aria-valuemin', String(Math.min(100, Math.round(s1 + MIN_GAP))));
+        }
+
+        var hide1 = activePreset !== null && activePreset !== '3em1' && (s1 <= 0.1 || s1 >= 99.9);
+        var hide2 = activePreset !== null && activePreset !== '3em1' && (s2 <= 0.1 || s2 >= 99.9);
+        if (handle1) handle1.classList.toggle('triple-is-collapsed', hide1);
+        if (divider1) divider1.classList.toggle('triple-is-collapsed', hide1);
+        if (handle2) handle2.classList.toggle('triple-is-collapsed', hide2);
+        if (divider2) divider2.classList.toggle('triple-is-collapsed', hide2);
+
+        updateTripleLabels();
+      }
+
+      function updateTripleLabels() {
+        if (!tripleStage) return;
+        var w = tripleStage.getBoundingClientRect().width || 800;
+        var minW1 = w < 520 ? 84 : 112;
+        var minW2 = w < 520 ? 96 : 132;
+        var minW3 = w < 520 ? 104 : 142;
+
+        if (label1) label1.classList.toggle('is-hidden', (s1 / 100) * w < minW1);
+        if (label2) label2.classList.toggle('is-hidden', ((s2 - s1) / 100) * w < minW2);
+        if (label3) label3.classList.toggle('is-hidden', ((100 - s2) / 100) * w < minW3);
+      }
+
+      function animateSplitsTo(target1, target2) {
+        if (animFrame) {
+          window.cancelAnimationFrame(animFrame);
+          animFrame = null;
+        }
+        var start1 = s1;
+        var start2 = s2;
+        var startTs = null;
+        var dur = 480;
+
+        function step(ts) {
+          if (startTs === null) startTs = ts;
+          var t = Math.min(1, (ts - startTs) / dur);
+          var ease = 1 - Math.pow(1 - t, 3);
+          applySplits(
+            start1 + (target1 - start1) * ease,
+            start2 + (target2 - start2) * ease
+          );
+          if (t < 1) {
+            animFrame = window.requestAnimationFrame(step);
+          } else {
+            animFrame = null;
+          }
+        }
+        animFrame = window.requestAnimationFrame(step);
+      }
+
+      function bindTripleHandle(el, which) {
+        if (!el || !tripleStage) return;
+        var dragging = false;
+
+        function moveToClientX(clientX) {
+          var rect = tripleStage.getBoundingClientRect();
+          if (!rect.width) return;
+          var pct = ((clientX - rect.left) / rect.width) * 100;
+          setPresetBtnState(null);
+          if (which === 1) {
+            var next1 = Math.max(0, Math.min(s2 - MIN_GAP, pct));
+            applySplits(next1, s2);
+          } else {
+            var next2 = Math.max(s1 + MIN_GAP, Math.min(100, pct));
+            applySplits(s1, next2);
+          }
+        }
+
+        el.addEventListener('pointerdown', function (e) {
+          if (animFrame) {
+            window.cancelAnimationFrame(animFrame);
+            animFrame = null;
+          }
+          dragging = true;
+          el.classList.add('is-dragging');
+          if (el.setPointerCapture) {
+            try { el.setPointerCapture(e.pointerId); } catch (err) {}
+          }
+          e.preventDefault();
+        });
+
+        el.addEventListener('pointermove', function (e) {
+          if (!dragging) return;
+          moveToClientX(e.clientX);
+        });
+
+        function endDrag() {
+          if (!dragging) return;
+          dragging = false;
+          el.classList.remove('is-dragging');
+        }
+
+        el.addEventListener('pointerup', endDrag);
+        el.addEventListener('pointercancel', endDrag);
+
+        el.addEventListener('keydown', function (e) {
+          var step = e.shiftKey ? 8 : 2;
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Home' && e.key !== 'End') return;
+          e.preventDefault();
+          setPresetBtnState(null);
+          if (which === 1) {
+            if (e.key === 'ArrowLeft') applySplits(Math.max(0, s1 - step), s2);
+            if (e.key === 'ArrowRight') applySplits(Math.min(s2 - MIN_GAP, s1 + step), s2);
+            if (e.key === 'Home') applySplits(0, s2);
+            if (e.key === 'End') applySplits(s2 - MIN_GAP, s2);
+          } else {
+            if (e.key === 'ArrowLeft') applySplits(s1, Math.max(s1 + MIN_GAP, s2 - step));
+            if (e.key === 'ArrowRight') applySplits(s1, Math.min(100, s2 + step));
+            if (e.key === 'Home') applySplits(s1, s1 + MIN_GAP);
+            if (e.key === 'End') applySplits(s1, 100);
+          }
+        });
+      }
+
+      if (tripleStage) {
+        bindTripleHandle(handle1, 1);
+        bindTripleHandle(handle2, 2);
+
+        presetBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var key = btn.getAttribute('data-triple-preset');
+            var vals = PRESETS[key];
+            if (!vals) return;
+            setPresetBtnState(key);
+            animateSplitsTo(vals[0], vals[1]);
+          });
+        });
+
+        window.addEventListener('resize', updateTripleLabels);
+        applySplits(33.333, 66.667);
+      }
+
+      /* Acordeao do FAQ (8 itens) */
+      var faqTriggers = Array.prototype.slice.call(document.querySelectorAll('#faq .faq-trigger'));
+      faqTriggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          var answer = document.getElementById(trigger.getAttribute('aria-controls'));
+          var expanded = trigger.getAttribute('aria-expanded') === 'true';
+          trigger.setAttribute('aria-expanded', String(!expanded));
+          if (answer) answer.classList.toggle('is-open', !expanded);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
