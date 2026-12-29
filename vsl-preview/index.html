@@ -1,0 +1,2930 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arquiteto Híbrido | Prévia Cinética · Casa Mirante</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital@1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       Arquiteto Híbrido · Tokens Oficiais do Brandbook v1.0
+       ========================================================================== */
+    :root {
+      --ah-ink: #161616;
+      --ah-paper: #F4F1EA;
+      --ah-white: #FFFFFF;
+      --ah-surface: #FAF8F4;
+      --ah-sand: #E6DFD3;
+      --ah-hairline: #D5CEC2;
+      --ah-muted: #5A5650;
+      --ah-oak: #3B2B22;
+      --ah-code-bg: #1E1D1B;
+      --ah-sage: #CFD5CC;
+      --ah-clay: #D8C7BA;
+      --ah-slate: #CFD3D6;
+      --ah-cta: #9E472A;
+      --ah-cta-hover: #80371F;
+
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Instrument Serif', 'Playfair Display', Georgia, serif;
+      --font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-geo: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: #10100F;
+      color: var(--ah-paper);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 24px 24px;
+      gap: 12px;
+    }
+
+    .player-shell {
+      width: 100%;
+      max-width: 1260px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Fullscreen support */
+    .player-shell:fullscreen,
+    .player-shell:-webkit-full-screen {
+      max-width: none;
+      width: 100vw;
+      height: 100vh;
+      padding: 16px 24px;
+      background: #0D0D0C;
+      justify-content: center;
+    }
+
+    .player-shell:fullscreen .stage-wrap,
+    .player-shell:-webkit-full-screen .stage-wrap {
+      max-height: calc(100vh - 150px);
+      width: auto;
+      aspect-ratio: 16 / 9;
+      margin: 0 auto;
+    }
+
+    /* Minimal gallery header outside the 16:9 frame */
+    .shell-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 2px;
+    }
+
+    .shell-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.74);
+    }
+
+    .shell-logo-img {
+      height: 34px;
+      width: auto;
+      display: block;
+    }
+
+    .shell-back-link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(244, 241, 234, 0.78);
+      text-decoration: none;
+      border: 1px solid rgba(244, 241, 234, 0.18);
+      border-radius: 9999px;
+      padding: 6px 14px;
+      transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+    }
+
+    .shell-back-link:hover {
+      border-color: var(--ah-sand);
+      color: var(--ah-white);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* ==========================================================================
+       16:9 Stage with Container Query Width (cqw) for Exact Scaling
+       ========================================================================== */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(244, 241, 234, 0.12);
+      background: var(--ah-paper);
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      container-type: inline-size;
+      overflow: hidden;
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      padding: 2.5cqw 4.2cqw 2.4cqw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: opacity 0.42s var(--ease-editorial), visibility 0.42s ease;
+    }
+
+    .scene.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .scene--paper {
+      background: var(--ah-paper);
+      color: var(--ah-ink);
+    }
+
+    .scene--ink {
+      background: var(--ah-ink);
+      color: var(--ah-paper);
+    }
+
+    .scene--code {
+      background: var(--ah-code-bg);
+      color: var(--ah-paper);
+    }
+
+    /* Subtle architectural SVG backdrop */
+    .bg-grid-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .scene > .scene-topbar,
+    .scene > .s1-grid,
+    .scene > .s2-body,
+    .scene > .s3-grid,
+    .scene > .s4-layout,
+    .scene > .s5-grid,
+    .scene > .s6-grid,
+    .scene > .s7-grid,
+    .scene > .scene-footer,
+    .scene > div:not(.bg-grid-svg) {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Shared Scene Header */
+    .scene-topbar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 2cqw;
+      min-height: 3.9cqw;
+    }
+
+    .scene-topbar > .mono-label {
+      text-align: center;
+    }
+
+    .scene-topbar > .scene-meta-pill {
+      justify-self: end;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-self: start;
+      gap: 0.9cqw;
+    }
+
+    .brand-mark__img {
+      height: 3.8cqw;
+      width: auto;
+      display: block;
+    }
+
+    .mono-label {
+      font-family: var(--font-mono);
+      font-size: 0.84cqw;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--ah-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .scene--ink .mono-label,
+    .scene--code .mono-label {
+      color: rgba(244, 241, 234, 0.62);
+    }
+
+    .scene-meta-pill {
+      font-family: var(--font-mono);
+      font-size: 0.78cqw;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      padding: 0.38cqw 0.92cqw;
+      border-radius: 9999px;
+      border: 1px solid var(--ah-hairline);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--ah-ink);
+      white-space: nowrap;
+    }
+
+    .scene--ink .scene-meta-pill,
+    .scene--code .scene-meta-pill {
+      border-color: rgba(244, 241, 234, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ah-sand);
+    }
+
+    /* Typography helpers */
+    .ah-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.09em;
+      letter-spacing: -0.01em;
+      line-height: 1;
+    }
+
+    .terracota {
+      color: var(--ah-cta);
+    }
+
+    .mask-line {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.04em;
+    }
+
+    .mask-inner {
+      display: inline-block;
+      transform: translateY(106%);
+      opacity: 0;
+    }
+
+    .scene.is-active .mask-inner {
+      animation: maskReveal 0.72s var(--ease-editorial) forwards;
+    }
+
+    .scene.is-active .fade-rise {
+      animation: fadeRise 0.66s var(--ease-editorial) forwards;
+    }
+
+    .fade-rise {
+      opacity: 0;
+      transform: translateY(1.4cqw);
+    }
+
+    .delay-1 { animation-delay: 0.08s !important; }
+    .delay-2 { animation-delay: 0.18s !important; }
+    .delay-3 { animation-delay: 0.28s !important; }
+    .delay-4 { animation-delay: 0.38s !important; }
+    .delay-5 { animation-delay: 0.48s !important; }
+    .delay-6 { animation-delay: 0.58s !important; }
+    .delay-7 { animation-delay: 0.68s !important; }
+
+    /* When user pauses mid-motion */
+    .stage.is-paused-anim .scene.is-active * {
+      animation-play-state: paused !important;
+    }
+
+    /* Shared Scene Headline */
+    .scene-heading {
+      margin: 0.4cqw 0 0;
+      font-size: 3.05cqw;
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.032em;
+    }
+
+    .scene-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1cqw;
+      border-top: 1px solid var(--ah-hairline);
+    }
+
+    .scene--ink .scene-footer,
+    .scene--code .scene-footer {
+      border-top-color: rgba(244, 241, 234, 0.14);
+    }
+
+    /* Keyframes */
+    @keyframes maskReveal {
+      to {
+        transform: translateY(0%);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeRise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes drawPath {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes drawScaleX {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.45); }
+      50% { transform: scaleY(1); }
+    }
+
+    @keyframes fadSettle {
+      0% { transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--rot, 0deg)) scale(0.95); opacity: 0; }
+      45% { transform: translate(calc(var(--dx, 0) * -0.18), calc(var(--dy, 0) * -0.18)) rotate(calc(var(--rot, 0deg) * -0.6)) scale(1.02); opacity: 1; }
+      100% { transform: translate(0, 0) rotate(var(--rot-end, 0deg)) scale(1); opacity: 1; }
+    }
+
+    @keyframes kenBurnsSoft {
+      from { transform: scale(1.045); }
+      to { transform: scale(1); }
+    }
+
+    @keyframes statusGlow {
+      0% { box-shadow: 0 0 0 0 rgba(70, 110, 78, 0); }
+      100% { box-shadow: 0 0 0 0.35cqw rgba(207, 213, 204, 0.62); }
+    }
+
+    /* Stroke drawing defaults */
+    .draw-line {
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
+    }
+
+    .scene.is-active .draw-line {
+      animation: drawPath 1.05s var(--ease-geo) forwards;
+    }
+
+    /* ==========================================================================
+       SCENE 01 · MANIFESTO (#F4F1EA) + REAL EXTERIOR FRAME
+       ========================================================================== */
+    .s1-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 50%;
+      opacity: 0.04;
+      pointer-events: none;
+      z-index: 0;
+      filter: saturate(0.55) contrast(0.95);
+    }
+
+    .s1-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 38.2cqw 1fr;
+      gap: 3cqw;
+      align-items: center;
+      margin: 0.6cqw 0;
+    }
+
+    .s1-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.65cqw;
+    }
+
+    .s1-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.68cqw;
+      background: var(--ah-white);
+      border: 1px solid var(--ah-hairline);
+      border-radius: 9999px;
+      padding: 0.56cqw 1.25cqw;
+      font-family: var(--font-mono);
+      font-size: 0.78cqw;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--ah-ink);
+      box-shadow: 0 0.5cqw 1.6cqw rgba(22, 22, 22, 0.07);
+      white-space: nowrap;
+    }
+
+    .s1-pill-dot {
+      width: 0.5cqw;
+      height: 0.5cqw;
+      border-radius: 9999px;
+      background: var(--ah-cta);
+      flex-shrink: 0;
+    }
+
+    .s1-heading {
+      margin: 0;
+      font-size: 3.72cqw;
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.036em;
+      color: var(--ah-ink);
+    }
+
+    .s1-sub {
+      margin: 0;
+      font-size: 1.18cqw;
+      font-weight: 400;
+      color: var(--ah-muted);
+      line-height: 1.48;
+      letter-spacing: -0.01em;
+      max-width: 34cqw;
+    }
+
+    .s1-plate-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.72cqw;
+    }
+
+    .s1-plate {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 0.95cqw;
+      overflow: hidden;
+      background: var(--ah-sand);
+      border: 1px solid var(--ah-hairline);
+      box-shadow: 0 1.4cqw 3.8cqw rgba(22, 22, 22, 0.15);
+    }
+
+    .s1-plate img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 46%;
+      display: block;
+    }
+
+    .scene.is-active .s1-plate img {
+      animation: kenBurnsSoft 12s var(--ease-editorial) forwards;
+    }
+
+    .s1-plate-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1cqw;
+      font-family: var(--font-mono);
+      font-size: 0.74cqw;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ah-muted);
+    }
+
+    .s1-plate-caption strong {
+      color: var(--ah-ink);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       SCENE 02 · O CUSTO DO FAD (#161616)
+       ========================================================================== */
+    .s2-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2.3cqw;
+    }
+
+    .s2-transform {
+      display: grid;
+      grid-template-columns: 31cqw 5.5cqw 1fr;
+      align-items: center;
+      gap: 0;
+    }
+
+    .fad-cluster {
+      position: relative;
+      height: 21cqw;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(213, 206, 194, 0.25);
+      border-radius: 1.1cqw;
+      padding: 1.5cqw;
+    }
+
+    .fad-badge {
+      position: absolute;
+      top: 1.1cqw;
+      left: 1.3cqw;
+      font-family: var(--font-mono);
+      font-size: 0.78cqw;
+      letter-spacing: 0.14em;
+      color: var(--ah-clay);
+      text-transform: uppercase;
+    }
+
+    .fad-chip {
+      position: absolute;
+      padding: 0.55cqw 1.05cqw;
+      border-radius: 0.55cqw;
+      border: 1px solid rgba(244, 241, 234, 0.18);
+      background: #232220;
+      color: rgba(244, 241, 234, 0.85);
+      font-size: 0.96cqw;
+      font-weight: 500;
+      white-space: nowrap;
+      opacity: 0;
+    }
+
+    .scene.is-active .fad-chip {
+      animation: fadSettle 0.85s var(--ease-editorial) forwards;
+    }
+
+    .fad-chip--alert {
+      border-color: rgba(158, 71, 42, 0.72);
+      color: #F4DCD3;
+      background: rgba(158, 71, 42, 0.18);
+    }
+
+    .fad-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 4cqw;
+    }
+
+    .hybrid-rail-card {
+      background: #1E1D1B;
+      border: 1px solid rgba(230, 223, 211, 0.22);
+      border-radius: 1.1cqw;
+      padding: 2.3cqw 2.4cqw;
+      height: 21cqw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hybrid-rail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hybrid-rail-title {
+      font-family: var(--font-mono);
+      font-size: 0.85cqw;
+      letter-spacing: 0.14em;
+      color: var(--ah-sand);
+      text-transform: uppercase;
+    }
+
+    .hybrid-rail-tag {
+      font-family: var(--font-mono);
+      font-size: 0.76cqw;
+      letter-spacing: 0.1em;
+      color: var(--ah-ink);
+      background: var(--ah-sand);
+      padding: 0.3cqw 0.75cqw;
+      border-radius: 9999px;
+      text-transform: uppercase;
+    }
+
+    .rail-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.8cqw;
+      padding-top: 2.2cqw;
+    }
+
+    .rail-svg {
+      position: absolute;
+      top: 0.7cqw;
+      left: 10%;
+      width: 80%;
+      height: 0.8cqw;
+      overflow: visible;
+    }
+
+    .rail-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.7cqw;
+      position: relative;
+    }
+
+    .rail-dot {
+      width: 1.25cqw;
+      height: 1.25cqw;
+      border-radius: 9999px;
+      background: var(--ah-paper);
+      border: 0.2cqw solid var(--ah-ink);
+      box-shadow: 0 0 0 1px rgba(244, 241, 234, 0.5);
+      margin-top: -2.1cqw;
+    }
+
+    .rail-dot--cta {
+      background: var(--ah-cta);
+      border-color: var(--ah-paper);
+    }
+
+    .rail-num {
+      font-family: var(--font-mono);
+      font-size: 0.82cqw;
+      color: rgba(244, 241, 234, 0.55);
+      letter-spacing: 0.08em;
+    }
+
+    .rail-name {
+      font-size: 1.02cqw;
+      font-weight: 600;
+      color: var(--ah-paper);
+      line-height: 1.25;
+    }
+
+    .hybrid-rail-note {
+      font-size: 1.0cqw;
+      color: rgba(230, 223, 211, 0.74);
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid rgba(244, 241, 234, 0.1);
+      padding-top: 1.05cqw;
+    }
+
+    /* ==========================================================================
+       SCENE 03 · VIRADA 01 · BRIEFING E CONCEITO (#F4F1EA)
+       ========================================================================== */
+    .s3-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 33cqw 4cqw 1fr;
+      align-items: center;
+      margin: 1cqw 0;
+    }
+
+    .card-paper {
+      background: var(--ah-surface);
+      border: 1px solid var(--ah-hairline);
+      border-radius: 1.15cqw;
+      padding: 1.9cqw;
+      box-shadow: 0 0.8cqw 2.4cqw rgba(22, 22, 22, 0.04);
+    }
+
+    .card-white {
+      background: var(--ah-white);
+      border: 1px solid var(--ah-hairline);
+      border-radius: 1.15cqw;
+      padding: 1.9cqw;
+      box-shadow: 0 1cqw 2.8cqw rgba(22, 22, 22, 0.06);
+    }
+
+    .audio-card {
+      height: 27cqw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .audio-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .audio-time {
+      font-family: var(--font-mono);
+      font-size: 1.85cqw;
+      font-weight: 500;
+      color: var(--ah-ink);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .waveform-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.34cqw;
+      height: 11cqw;
+      padding: 0 0.3cqw;
+    }
+
+    .wave-bar {
+      flex: 1;
+      border-radius: 9999px;
+      background: var(--ah-ink);
+      opacity: 0.82;
+      transform-origin: center;
+    }
+
+    .scene.is-active .wave-bar {
+      animation: wavePulse 1.45s ease-in-out infinite;
+    }
+
+    .wave-bar--accent {
+      background: var(--ah-cta);
+      opacity: 1;
+    }
+
+    .speaker-pills {
+      display: flex;
+      gap: 0.6cqw;
+      flex-wrap: wrap;
+    }
+
+    .pill-mini {
+      font-family: var(--font-mono);
+      font-size: 0.76cqw;
+      letter-spacing: 0.06em;
+      padding: 0.35cqw 0.78cqw;
+      border-radius: 9999px;
+      border: 1px solid var(--ah-hairline);
+      background: var(--ah-white);
+      color: var(--ah-ink);
+    }
+
+    .pill-mini--oak {
+      background: var(--ah-sand);
+      border-color: var(--ah-clay);
+    }
+
+    .s3-right {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2cqw;
+      height: 27cqw;
+      justify-content: space-between;
+    }
+
+    .ata-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.82cqw;
+      margin-top: 1cqw;
+    }
+
+    .ata-row {
+      display: grid;
+      grid-template-columns: 8.2cqw 1fr;
+      gap: 1cqw;
+      align-items: baseline;
+      padding-bottom: 0.72cqw;
+      border-bottom: 1px solid rgba(213, 206, 194, 0.55);
+      font-size: 1.05cqw;
+      line-height: 1.35;
+    }
+
+    .ata-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .ata-speaker {
+      font-family: var(--font-mono);
+      font-size: 0.76cqw;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--ah-cta);
+      font-weight: 500;
+    }
+
+    .mood-chips {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85cqw;
+    }
+
+    .mood-chip {
+      background: var(--ah-white);
+      border: 1px solid var(--ah-hairline);
+      border-radius: 0.85cqw;
+      padding: 0.72cqw;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55cqw;
+    }
+
+    .mood-swatch {
+      height: 3.3cqw;
+      border-radius: 0.45cqw;
+      border: 1px solid rgba(22, 22, 22, 0.08);
+    }
+
+    .mood-name {
+      font-size: 0.82cqw;
+      font-weight: 600;
+      color: var(--ah-ink);
+      line-height: 1.15;
+    }
+
+    .mood-hex {
+      font-family: var(--font-mono);
+      font-size: 0.7cqw;
+      color: var(--ah-muted);
+    }
+
+    /* ==========================================================================
+       SCENE 04 · VIRADA 02 · CONCEITO E VISUAL (TRANSIÇÃO TRIPLA) (#1E1D1B)
+       ========================================================================== */
+    .s4-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 62.4cqw 1fr;
+      gap: 2.2cqw;
+      align-items: center;
+      margin: 0.8cqw 0;
+    }
+
+    .triple-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 1cqw;
+      overflow: hidden;
+      background: #F4F1EA;
+      border: 1px solid rgba(244, 241, 234, 0.22);
+      box-shadow: 0 1.6cqw 4.2cqw rgba(0, 0, 0, 0.46);
+      user-select: none;
+    }
+
+    .triple-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      pointer-events: none;
+    }
+
+    .triple-img--croqui {
+      z-index: 1;
+      clip-path: inset(0 66.666% 0 0);
+    }
+
+    .triple-img--skp {
+      z-index: 2;
+      clip-path: inset(0 33.333% 0 33.333%);
+    }
+
+    .triple-img--render {
+      z-index: 3;
+      clip-path: inset(0 0 0 66.666%);
+    }
+
+    .triple-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--ah-cta);
+      z-index: 4;
+      pointer-events: none;
+      box-shadow: 0 0 12px rgba(158, 71, 42, 0.55);
+      transform: translateX(-1px);
+    }
+
+    .triple-divider--one {
+      left: 33.333%;
+    }
+
+    .triple-divider--two {
+      left: 66.666%;
+    }
+
+    .triple-label {
+      position: absolute;
+      bottom: 1.05cqw;
+      z-index: 5;
+      transform: translateX(-50%);
+      padding: 0.42cqw 0.92cqw;
+      border-radius: 9999px;
+      font-family: var(--font-mono);
+      font-size: 0.72cqw;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .triple-label--croqui {
+      left: 16.666%;
+      background: rgba(244, 241, 234, 0.94);
+      border: 1px solid var(--ah-hairline);
+      color: var(--ah-ink);
+      box-shadow: 0 0.35cqw 1cqw rgba(22, 22, 22, 0.14);
+    }
+
+    .triple-label--skp {
+      left: 50%;
+      background: rgba(22, 22, 22, 0.82);
+      border: 1px solid rgba(244, 241, 234, 0.28);
+      color: var(--ah-paper);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0.35cqw 1cqw rgba(0, 0, 0, 0.28);
+    }
+
+    .triple-label--render {
+      left: 83.333%;
+      background: rgba(158, 71, 42, 0.94);
+      border: 1px solid rgba(244, 241, 234, 0.28);
+      color: var(--ah-white);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0.35cqw 1cqw rgba(0, 0, 0, 0.32);
+    }
+
+    .s4-specs {
+      height: 100%;
+      max-height: 35.1cqw;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(244, 241, 234, 0.16);
+      border-radius: 1cqw;
+      padding: 1.9cqw 1.8cqw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.2cqw;
+    }
+
+    .s4-spec-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05cqw;
+    }
+
+    .s4-spec-item {
+      border-bottom: 1px solid rgba(244, 241, 234, 0.11);
+      padding-bottom: 0.88cqw;
+      display: flex;
+      flex-direction: column;
+      gap: 0.28cqw;
+    }
+
+    .s4-spec-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .s4-spec-key {
+      font-family: var(--font-mono);
+      font-size: 0.72cqw;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ah-clay);
+    }
+
+    .s4-spec-val {
+      font-size: 1.0cqw;
+      font-weight: 500;
+      color: var(--ah-paper);
+      line-height: 1.3;
+    }
+
+    .s4-hint {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5cqw;
+      padding: 0.52cqw 0.95cqw;
+      border-radius: 9999px;
+      border: 1px solid rgba(230, 223, 211, 0.24);
+      background: rgba(255, 255, 255, 0.05);
+      font-family: var(--font-mono);
+      font-size: 0.7cqw;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ah-sand);
+    }
+
+    .s4-hint-dot {
+      width: 0.45cqw;
+      height: 0.45cqw;
+      border-radius: 9999px;
+      background: var(--ah-cta);
+    }
+
+    /* ==========================================================================
+       SCENE 05 · VIRADA 03 · EXECUTIVO E CUSTO (#F4F1EA)
+       ========================================================================== */
+    .s5-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1.06fr;
+      gap: 2.1cqw;
+      align-items: stretch;
+      margin: 1cqw 0;
+    }
+
+    .eap-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.1cqw;
+      padding: 1.65cqw 1.85cqw;
+    }
+
+    .s5-interior-strip {
+      position: relative;
+      width: 100%;
+      height: 12.2cqw;
+      border-radius: 0.7cqw;
+      overflow: hidden;
+      border: 1px solid var(--ah-hairline);
+      background: var(--ah-sand);
+    }
+
+    .s5-interior-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 62%;
+      display: block;
+    }
+
+    .s5-interior-tag {
+      position: absolute;
+      left: 0.85cqw;
+      bottom: 0.75cqw;
+      background: rgba(244, 241, 234, 0.94);
+      border: 1px solid var(--ah-hairline);
+      border-radius: 9999px;
+      padding: 0.28cqw 0.75cqw;
+      font-family: var(--font-mono);
+      font-size: 0.68cqw;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ah-ink);
+    }
+
+    .eap-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05cqw;
+    }
+
+    .eap-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.38cqw;
+    }
+
+    .eap-row-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1cqw;
+    }
+
+    .eap-name {
+      font-size: 1.1cqw;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5cqw;
+    }
+
+    .eap-val {
+      font-family: var(--font-mono);
+      font-size: 0.9cqw;
+      color: var(--ah-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .eap-track {
+      width: 100%;
+      height: 1.75cqw;
+      border-radius: 0.45cqw;
+      background: var(--ah-sand);
+      overflow: hidden;
+    }
+
+    .eap-fill {
+      height: 100%;
+      border-radius: 0.45cqw;
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    .scene.is-active .eap-fill {
+      animation: drawScaleX 0.95s var(--ease-editorial) forwards;
+    }
+
+    .eap-tags {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 0.45cqw;
+      padding-top: 0.8cqw;
+      border-top: 1px solid var(--ah-hairline);
+    }
+
+    .eap-tags .pill-mini {
+      font-size: 0.7cqw;
+      padding: 0.28cqw 0.64cqw;
+      white-space: nowrap;
+    }
+
+    .disc-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.1cqw;
+      padding: 1.65cqw 1.85cqw;
+    }
+
+    .disc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.78cqw;
+      flex: 1;
+      align-content: center;
+    }
+
+    .disc-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8cqw;
+      padding: 1.25cqw 1cqw;
+      border-radius: 0.65cqw;
+      background: var(--ah-surface);
+      border: 1px solid var(--ah-hairline);
+      font-size: 1.04cqw;
+      font-weight: 500;
+      color: var(--ah-ink);
+    }
+
+    .disc-idx {
+      font-family: var(--font-mono);
+      font-size: 0.8cqw;
+      color: var(--ah-cta);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      min-width: 1.6cqw;
+    }
+
+    /* ==========================================================================
+       SCENE 06 · VIRADA 04 · NORMAS E OBRA (#161616)
+       ========================================================================== */
+    .s6-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.02fr 1fr;
+      gap: 2.2cqw;
+      align-items: stretch;
+      margin: 1.1cqw 0;
+    }
+
+    .nb-card {
+      background: var(--ah-code-bg);
+      border: 1px solid rgba(244, 241, 234, 0.16);
+      border-radius: 1.15cqw;
+      padding: 2cqw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.2cqw;
+    }
+
+    .nb-query {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(244, 241, 234, 0.14);
+      border-radius: 0.7cqw;
+      padding: 0.95cqw 1.2cqw;
+      font-family: var(--font-mono);
+      font-size: 0.94cqw;
+      color: var(--ah-sand);
+    }
+
+    .nb-quote {
+      border-left: 0.24cqw solid var(--ah-cta);
+      padding-left: 1.25cqw;
+      font-size: 1.25cqw;
+      line-height: 1.48;
+      color: var(--ah-paper);
+      font-weight: 400;
+    }
+
+    .nb-citations {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65cqw;
+    }
+
+    .cite-pill {
+      font-family: var(--font-mono);
+      font-size: 0.78cqw;
+      letter-spacing: 0.08em;
+      padding: 0.42cqw 0.85cqw;
+      border-radius: 0.45cqw;
+      background: rgba(230, 223, 211, 0.12);
+      border: 1px solid rgba(230, 223, 211, 0.26);
+      color: var(--ah-sand);
+    }
+
+    .obra-card {
+      background: var(--ah-surface);
+      color: var(--ah-ink);
+      border-radius: 1.15cqw;
+      padding: 2cqw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15cqw;
+      box-shadow: 0 1.2cqw 3.4cqw rgba(0, 0, 0, 0.35);
+    }
+
+    .obra-audio-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1cqw;
+      padding: 0.82cqw 1.1cqw;
+      border-radius: 0.75cqw;
+      background: var(--ah-sand);
+    }
+
+    .mini-wave {
+      display: flex;
+      align-items: center;
+      gap: 0.26cqw;
+      height: 2.2cqw;
+      flex: 1;
+    }
+
+    .mini-wave span {
+      flex: 1;
+      border-radius: 9999px;
+      background: var(--ah-oak);
+      transform-origin: center;
+      min-height: 0.42cqw;
+    }
+
+    .scene.is-active .mini-wave span {
+      animation: wavePulse 1.3s ease-in-out infinite;
+    }
+
+    .obra-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75cqw;
+    }
+
+    .obra-row {
+      background: var(--ah-white);
+      border: 1px solid var(--ah-hairline);
+      border-radius: 0.7cqw;
+      padding: 0.85cqw 1.05cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1cqw;
+    }
+
+    .obra-room {
+      font-family: var(--font-mono);
+      font-size: 0.74cqw;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ah-cta);
+      margin-bottom: 0.2cqw;
+    }
+
+    .obra-task {
+      font-size: 1cqw;
+      font-weight: 500;
+      color: var(--ah-ink);
+    }
+
+    .obra-due {
+      font-family: var(--font-mono);
+      font-size: 0.75cqw;
+      padding: 0.34cqw 0.7cqw;
+      border-radius: 9999px;
+      background: var(--ah-paper);
+      border: 1px solid var(--ah-hairline);
+      color: var(--ah-ink);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       SCENE 07 · VIRADA 05 · MARKETING, PROPOSTA E OFERTA (#F4F1EA)
+       ========================================================================== */
+    .s7-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 2.8cqw;
+      align-items: center;
+      margin: 0.5cqw 0;
+    }
+
+    .s7-left {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25cqw;
+    }
+
+    .pilar4-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7cqw;
+      align-self: flex-start;
+      background: var(--ah-white);
+      border: 1px solid var(--ah-clay);
+      border-radius: 9999px;
+      padding: 0.54cqw 1.18cqw;
+      font-family: var(--font-mono);
+      font-size: 0.8cqw;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ah-ink);
+      box-shadow: 0 0.4cqw 1.3cqw rgba(22, 22, 22, 0.05);
+    }
+
+    .pilar4-chip-dot {
+      width: 0.48cqw;
+      height: 0.48cqw;
+      border-radius: 9999px;
+      background: var(--ah-cta);
+      flex-shrink: 0;
+    }
+
+    .semaforo-card {
+      background: var(--ah-surface);
+      border: 1px solid var(--ah-hairline);
+      border-radius: 1.1cqw;
+      padding: 1.55cqw 1.7cqw;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95cqw;
+    }
+
+    .semaforo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.58cqw;
+    }
+
+    .sem-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.68cqw 1cqw;
+      border-radius: 0.65cqw;
+      border: 1px solid var(--ah-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.84cqw;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ah-muted);
+      background: transparent;
+    }
+
+    .sem-row--active {
+      background: var(--ah-sage);
+      border-color: #9FB09B;
+      color: #1B3320;
+      font-weight: 500;
+    }
+
+    .scene.is-active .sem-row--active {
+      animation: statusGlow 1.1s var(--ease-editorial) 0.45s forwards;
+    }
+
+    .sem-dot {
+      width: 0.65cqw;
+      height: 0.65cqw;
+      border-radius: 9999px;
+      background: #B8B1A6;
+    }
+
+    .sem-row--active .sem-dot {
+      background: #2D5A36;
+    }
+
+    .s7-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.68cqw;
+    }
+
+    .s7-metric-pill {
+      background: var(--ah-white);
+      border: 1px solid var(--ah-hairline);
+      border-radius: 0.65cqw;
+      padding: 0.66cqw 0.9cqw;
+      font-size: 0.92cqw;
+      font-weight: 500;
+      color: var(--ah-ink);
+    }
+
+    .s7-quote {
+      margin: 0;
+      font-size: 1.44cqw;
+      font-weight: 500;
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: var(--ah-ink);
+    }
+
+    .s7-footnote {
+      margin: -0.68cqw 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.72cqw;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ah-muted);
+    }
+
+    .offer-card {
+      background: var(--ah-white);
+      border: 1px solid var(--ah-hairline);
+      border-radius: 1.35cqw;
+      padding: 2.6cqw 2.55cqw;
+      box-shadow: 0 1.6cqw 4.2cqw rgba(22, 22, 22, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 1.3cqw;
+    }
+
+    .offer-title {
+      margin: 0;
+      font-size: 2.45cqw;
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--ah-ink);
+    }
+
+    .offer-sub {
+      margin: 0.35cqw 0 0;
+      font-size: 0.98cqw;
+      color: var(--ah-muted);
+      line-height: 1.42;
+    }
+
+    .offer-divider {
+      height: 1px;
+      background: var(--ah-hairline);
+    }
+
+    .offer-price-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.62cqw;
+    }
+
+    .offer-regular {
+      font-family: var(--font-mono);
+      font-size: 0.95cqw;
+      color: var(--ah-muted);
+      text-decoration: line-through;
+    }
+
+    .offer-founder {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25cqw;
+    }
+
+    .offer-founder-label {
+      font-family: var(--font-mono);
+      font-size: 0.85cqw;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ah-cta);
+    }
+
+    .offer-founder-price {
+      font-size: 4.1cqw;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--ah-cta);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .offer-badges {
+      display: flex;
+      align-items: center;
+      gap: 0.75cqw;
+      flex-wrap: wrap;
+    }
+
+    .offer-guarantee {
+      font-family: var(--font-mono);
+      font-size: 0.78cqw;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.36cqw 0.82cqw;
+      border-radius: 9999px;
+      background: var(--ah-paper);
+      border: 1px solid var(--ah-hairline);
+      color: var(--ah-ink);
+    }
+
+    .offer-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7cqw;
+      width: 100%;
+      padding: 1.16cqw 1.8cqw;
+      border-radius: 9999px;
+      background: var(--ah-cta);
+      color: var(--ah-white);
+      text-decoration: none;
+      font-size: 1.2cqw;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .offer-cta:hover {
+      background: var(--ah-cta-hover);
+      transform: translateY(-0.1cqw);
+    }
+
+    /* ==========================================================================
+       Initial Discreet Start Overlay
+       ========================================================================== */
+    .start-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 5.5%;
+      pointer-events: none;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .start-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .start-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--ah-ink);
+      color: var(--ah-paper);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+      padding: 11px 22px 11px 16px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      box-shadow: 0 14px 36px rgba(22, 22, 22, 0.26);
+      transition: transform 0.22s var(--ease-editorial), background 0.22s ease;
+    }
+
+    .start-pill:hover {
+      background: var(--ah-cta);
+      transform: translateY(-2px);
+    }
+
+    .start-pill svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    /* ==========================================================================
+       Discreet Narration Caption Bar (toggled)
+       ========================================================================== */
+    .caption-bar {
+      display: none;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 18px;
+      background: rgba(24, 24, 22, 0.94);
+      border: 1px solid rgba(244, 241, 234, 0.12);
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--ah-paper);
+    }
+
+    .caption-bar.is-visible {
+      display: flex;
+    }
+
+    .caption-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ah-sand);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px 8px;
+      border-radius: 9999px;
+      white-space: nowrap;
+    }
+
+    .caption-text {
+      margin: 0;
+      color: rgba(244, 241, 234, 0.92);
+    }
+
+    /* ==========================================================================
+       Apple-style Minimalist Player Controls Deck
+       ========================================================================== */
+    .controls-deck {
+      background: rgba(24, 24, 22, 0.92);
+      border: 1px solid rgba(244, 241, 234, 0.12);
+      border-radius: 12px;
+      padding: 10px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Progress bar with 7 scene markers */
+    .progress-wrap {
+      position: relative;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .progress-rail {
+      position: relative;
+      width: 100%;
+      height: 4px;
+      border-radius: 9999px;
+      background: rgba(244, 241, 234, 0.18);
+      overflow: visible;
+    }
+
+    .progress-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 0%;
+      border-radius: 9999px;
+      background: var(--ah-cta);
+      transition: width 0.08s linear;
+    }
+
+    .progress-thumb {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background: var(--ah-paper);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
+    }
+
+    .progress-marker {
+      position: absolute;
+      top: -4px;
+      width: 2px;
+      height: 12px;
+      background: rgba(244, 241, 234, 0.42);
+      transform: translateX(-50%);
+      border-radius: 1px;
+      pointer-events: none;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 32px;
+      min-width: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(244, 241, 234, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--ah-paper);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(244, 241, 234, 0.28);
+    }
+
+    .ctrl-btn.is-on {
+      background: var(--ah-paper);
+      color: var(--ah-ink);
+      border-color: var(--ah-paper);
+    }
+
+    .ctrl-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .time-readout {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: rgba(244, 241, 234, 0.8);
+      font-variant-numeric: tabular-nums;
+      padding: 0 6px;
+    }
+
+    .chapters-strip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chap-btn {
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 7px;
+      border: 1px solid rgba(244, 241, 234, 0.1);
+      background: transparent;
+      color: rgba(244, 241, 234, 0.62);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chap-btn:hover {
+      color: var(--ah-white);
+      border-color: rgba(244, 241, 234, 0.3);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .chap-btn.is-active {
+      background: var(--ah-cta);
+      border-color: var(--ah-cta);
+      color: var(--ah-white);
+      font-weight: 500;
+    }
+
+    @media (max-width: 780px) {
+      body { padding: 12px; }
+      .shell-brand span { display: none; }
+      .controls-row { justify-content: center; }
+      .chap-btn { padding: 0 7px; font-size: 10px; }
+      .ctrl-btn .btn-label { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="player-shell" id="playerShell">
+    <!-- Minimal top context bar -->
+    <header class="shell-header">
+      <div class="shell-brand">
+        <img class="shell-logo-img" src="../assets/logo-negativo-transparente.png" alt="Arquiteto Híbrido" />
+        <span>Prévia Cinética · 90s · Casa Mirante (540 m²)</span>
+      </div>
+      <a class="shell-back-link" href="../index.html#oferta">Página de inscrição</a>
+    </header>
+
+    <!-- 16:9 Stage -->
+    <div class="stage-wrap" id="stageWrap">
+      <div class="stage" id="stage">
+
+        <!-- =================================================================
+             SCENE 01 · MANIFESTO (#F4F1EA) + REAL EXTERIOR IMAGE
+             ================================================================= -->
+        <section class="scene scene--paper is-active" data-scene="1" data-start="0" data-end="13">
+          <img class="s1-bg-photo" src="../assets/casa-mirante-vista-01-render.jpg" alt="" aria-hidden="true" />
+          <svg class="bg-grid-svg" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+            <g stroke="rgba(22,22,22,0.08)" stroke-width="1" fill="none">
+              <line class="draw-line" pathLength="100" x1="160" y1="0" x2="160" y2="900" style="animation-delay:0.05s" />
+              <line class="draw-line" pathLength="100" x1="650" y1="0" x2="650" y2="900" style="animation-delay:0.12s" />
+              <line class="draw-line" pathLength="100" x1="1120" y1="0" x2="1120" y2="900" style="animation-delay:0.20s" />
+              <line class="draw-line" pathLength="100" x1="1440" y1="0" x2="1440" y2="900" style="animation-delay:0.26s" />
+              <line class="draw-line" pathLength="100" x1="0" y1="165" x2="1600" y2="165" style="animation-delay:0.10s" />
+              <line class="draw-line" pathLength="100" x1="0" y1="735" x2="1600" y2="735" style="animation-delay:0.22s" />
+            </g>
+          </svg>
+
+          <div class="scene-topbar">
+            <div class="brand-mark">
+              <img class="brand-mark__img" src="../assets/logo-positivo-transparente.png" alt="Arquiteto Híbrido" />
+            </div>
+            <span class="mono-label">01 / 07 · Manifesto</span>
+            <span class="scene-meta-pill">1 Projeto · 5 Viradas</span>
+          </div>
+
+          <div class="s1-grid">
+            <div class="s1-copy">
+              <div class="s1-pill fade-rise delay-1">
+                <span class="s1-pill-dot"></span>
+                <span>Estúdio de 1 pessoa · Entrega de 10</span>
+              </div>
+              <h1 class="s1-heading">
+                <span class="mask-line"><span class="mask-inner delay-2">Um estúdio inteiro</span></span>
+                <span class="mask-line"><span class="mask-inner delay-3">operando a partir</span></span>
+                <span class="mask-line"><span class="mask-inner delay-4">da sua <span class="ah-italic terracota">autoria.</span></span></span>
+              </h1>
+              <p class="s1-sub fade-rise delay-5">
+                Arquitetura reúne estética, código, documentação, orçamento, normas e obra dentro do mesmo projeto.
+              </p>
+            </div>
+
+            <div class="s1-plate-wrap fade-rise delay-3">
+              <div class="s1-plate">
+                <img src="../assets/casa-mirante-vista-01-render.jpg" alt="Casa Mirante de 540 m² em encosta com vista para o lago em luz golden hour" />
+              </div>
+              <div class="s1-plate-caption">
+                <span><strong>Casa Mirante · 540 m²</strong> · Estudo autoral</span>
+                <span>Encosta do lago · Golden hour</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="scene-footer">
+            <span class="mono-label">Laje em balanço · Travertino · Carvalho escuro · Piscina linear</span>
+            <span class="mono-label">Bruno Perez · FAU Mackenzie</span>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             SCENE 02 · O CUSTO DO FAD (#161616)
+             ================================================================= -->
+        <section class="scene scene--ink" data-scene="2" data-start="13" data-end="26">
+          <svg class="bg-grid-svg" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+            <g stroke="rgba(244,241,234,0.06)" stroke-width="1" fill="none">
+              <line x1="320" y1="0" x2="320" y2="900" />
+              <line x1="640" y1="0" x2="640" y2="900" />
+              <line x1="960" y1="0" x2="960" y2="900" />
+              <line x1="1280" y1="0" x2="1280" y2="900" />
+              <line x1="0" y1="225" x2="1600" y2="225" />
+              <line x1="0" y1="450" x2="1600" y2="450" />
+              <line x1="0" y1="675" x2="1600" y2="675" />
+            </g>
+          </svg>
+
+          <div class="scene-topbar">
+            <div class="brand-mark">
+              <img class="brand-mark__img" src="../assets/logo-negativo-transparente.png" alt="Arquiteto Híbrido" />
+            </div>
+            <span class="mono-label">02 / 07 · O Custo do FAD</span>
+            <span class="scene-meta-pill">Diagnóstico</span>
+          </div>
+
+          <div class="s2-body">
+            <div>
+              <span class="mono-label fade-rise">Fluxo de Ações Desconectadas</span>
+              <h2 class="scene-heading" style="color:var(--ah-paper);">
+                <span class="mask-line"><span class="mask-inner delay-1">Ferramentas soltas <span class="ah-italic" style="color:var(--ah-sand);">multiplicam</span> o retrabalho.</span></span>
+              </h2>
+            </div>
+
+            <div class="s2-transform">
+              <!-- Scattered disconnected blocks -->
+              <div class="fad-cluster">
+                <span class="fad-badge">FAD · Etapas soltas</span>
+                <div class="fad-chip" style="top:3.8cqw; left:1.6cqw; --dx:-2cqw; --dy:-1.2cqw; --rot:-9deg; --rot-end:-4deg; animation-delay:0.15s;">Áudios soltos</div>
+                <div class="fad-chip fad-chip--alert" style="top:4.6cqw; right:1.4cqw; --dx:2cqw; --dy:-1cqw; --rot:8deg; --rot-end:3deg; animation-delay:0.24s;">Prompt genérico</div>
+                <div class="fad-chip" style="top:8.6cqw; left:5.2cqw; --dx:-1.5cqw; --dy:1.2cqw; --rot:-6deg; --rot-end:2deg; animation-delay:0.32s;">PDF sem vínculo</div>
+                <div class="fad-chip fad-chip--alert" style="top:11.8cqw; left:1.5cqw; --dx:-2cqw; --dy:1.6cqw; --rot:10deg; --rot-end:-3deg; animation-delay:0.4s;">Tabela manual</div>
+                <div class="fad-chip" style="top:12.6cqw; right:1.5cqw; --dx:2cqw; --dy:1.5cqw; --rot:-7deg; --rot-end:4deg; animation-delay:0.46s;">Norma de cabeça</div>
+                <div class="fad-chip" style="bottom:1.6cqw; left:7.8cqw; --dx:0cqw; --dy:2cqw; --rot:6deg; --rot-end:-2deg; animation-delay:0.52s;">Escopo aberto</div>
+              </div>
+
+              <!-- Crisp geometric connector beam -->
+              <div class="fad-connector">
+                <svg viewBox="0 0 80 40" width="100%" height="100%" aria-hidden="true">
+                  <line class="draw-line" pathLength="100" x1="4" y1="20" x2="68" y2="20" stroke="#9E472A" stroke-width="2" style="animation-delay:0.5s;" />
+                  <polyline class="draw-line" pathLength="100" points="58,11 69,20 58,29" fill="none" stroke="#9E472A" stroke-width="2" style="animation-delay:0.75s;" />
+                </svg>
+              </div>
+
+              <!-- Aligned continuous geometric rail -->
+              <div class="hybrid-rail-card fade-rise delay-3">
+                <div class="hybrid-rail-head">
+                  <span class="hybrid-rail-title">Sistema Híbrido · Linha Contínua</span>
+                  <span class="hybrid-rail-tag">Fluxo único</span>
+                </div>
+
+                <div class="rail-track">
+                  <svg class="rail-svg" viewBox="0 0 500 10" preserveAspectRatio="none" aria-hidden="true">
+                    <line class="draw-line" pathLength="100" x1="0" y1="5" x2="500" y2="5" stroke="#E6DFD3" stroke-width="2" style="animation-delay:0.65s;" />
+                  </svg>
+                  <div class="rail-node fade-rise delay-4">
+                    <span class="rail-dot"></span>
+                    <span class="rail-num">01</span>
+                    <span class="rail-name">Briefing e<br/>Conceito</span>
+                  </div>
+                  <div class="rail-node fade-rise delay-4">
+                    <span class="rail-dot"></span>
+                    <span class="rail-num">02</span>
+                    <span class="rail-name">Espaço e<br/>Visual</span>
+                  </div>
+                  <div class="rail-node fade-rise delay-5">
+                    <span class="rail-dot"></span>
+                    <span class="rail-num">03</span>
+                    <span class="rail-name">Executivo e<br/>Orçamento</span>
+                  </div>
+                  <div class="rail-node fade-rise delay-5">
+                    <span class="rail-dot"></span>
+                    <span class="rail-num">04</span>
+                    <span class="rail-name">Normas e<br/>Obra</span>
+                  </div>
+                  <div class="rail-node fade-rise delay-6">
+                    <span class="rail-dot rail-dot--cta"></span>
+                    <span class="rail-num" style="color:var(--ah-clay);">05</span>
+                    <span class="rail-name">Marketing<br/>e Venda</span>
+                  </div>
+                </div>
+
+                <div class="hybrid-rail-note">
+                  <span>Uma estrutura replicável em qualquer software</span>
+                  <span style="font-family:var(--font-mono); font-size:0.8cqw; letter-spacing:0.08em;">40 AULAS · 91 PROMPTS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="scene-footer">
+            <span class="mono-label">Casa Mirante · 540 m² · Estudo autoral de alto padrão</span>
+            <span class="mono-label">Módulo 0 · A Fundação</span>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             SCENE 03 · VIRADA 01 · BRIEFING E CONCEITO (#F4F1EA)
+             ================================================================= -->
+        <section class="scene scene--paper" data-scene="3" data-start="26" data-end="39">
+          <div class="scene-topbar">
+            <div class="brand-mark">
+              <img class="brand-mark__img" src="../assets/logo-positivo-transparente.png" alt="Arquiteto Híbrido" />
+            </div>
+            <span class="mono-label">03 / 07 · Virada 01 · Briefing e Conceito</span>
+            <span class="scene-meta-pill">Pilar 1 · Bloco de Briefing</span>
+          </div>
+
+          <div>
+            <h2 class="scene-heading">
+              <span class="mask-line"><span class="mask-inner delay-1">Quatro minutos de conversa viram <span class="ah-italic terracota">direção clara.</span></span></span>
+            </h2>
+          </div>
+
+          <div class="s3-grid">
+            <!-- Left Audio Waveform Card -->
+            <div class="card-paper audio-card fade-rise delay-2">
+              <div class="audio-head">
+                <span class="mono-label">Áudio de reunião</span>
+                <span class="audio-time">04:00</span>
+              </div>
+
+              <div class="waveform-box" id="waveS3" aria-label="Forma de onda de áudio de 4 minutos">
+                <!-- Populated by JS -->
+              </div>
+
+              <div>
+                <div class="mono-label" style="margin-bottom:0.65cqw;">Identificação de falantes</div>
+                <div class="speaker-pills">
+                  <span class="pill-mini pill-mini--oak">Arquiteto</span>
+                  <span class="pill-mini">Cliente 01</span>
+                  <span class="pill-mini">Cliente 02</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Connector -->
+            <div class="fad-connector">
+              <svg viewBox="0 0 60 36" width="100%" height="100%" aria-hidden="true">
+                <line class="draw-line" pathLength="100" x1="2" y1="18" x2="50" y2="18" stroke="#161616" stroke-width="1.5" style="animation-delay:0.35s;" />
+                <polyline class="draw-line" pathLength="100" points="42,10 52,18 42,26" fill="none" stroke="#161616" stroke-width="1.5" style="animation-delay:0.55s;" />
+              </svg>
+            </div>
+
+            <!-- Right Ata + Moodboard -->
+            <div class="s3-right">
+              <div class="card-white fade-rise delay-3">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="mono-label">Ata diarizada · Casa Mirante</span>
+                  <span class="pill-mini" style="font-size:0.72cqw;">Estruturada</span>
+                </div>
+                <div class="ata-list">
+                  <div class="ata-row">
+                    <span class="ata-speaker">Cliente 01</span>
+                    <span>Encosta com vista para o lago, laje em balanço e piscina linear em <strong>540 m²</strong>.</span>
+                  </div>
+                  <div class="ata-row">
+                    <span class="ata-speaker">Cliente 02</span>
+                    <span>Pé-direito duplo aberto ao terraço, luz natural filtrada e interiores calmos.</span>
+                  </div>
+                  <div class="ata-row">
+                    <span class="ata-speaker">Arquiteto</span>
+                    <span>Paleta em travertino e carvalho escuro com três cenários de custo antes do executivo.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mood-chips fade-rise delay-4">
+                <div class="mood-chip">
+                  <div class="mood-swatch" style="background:#CFD3D6;"></div>
+                  <span class="mood-name">Concreto</span>
+                  <span class="mood-hex">#CFD3D6</span>
+                </div>
+                <div class="mood-chip">
+                  <div class="mood-swatch" style="background:#3B2B22;"></div>
+                  <span class="mood-name">Carvalho escuro</span>
+                  <span class="mood-hex">#3B2B22</span>
+                </div>
+                <div class="mood-chip">
+                  <div class="mood-swatch" style="background:#E6DFD3;"></div>
+                  <span class="mood-name">Travertino</span>
+                  <span class="mood-hex">#E6DFD3</span>
+                </div>
+                <div class="mood-chip">
+                  <div class="mood-swatch" style="background:#D8C7BA;"></div>
+                  <span class="mood-name">Pedra natural</span>
+                  <span class="mood-hex">#D8C7BA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="scene-footer">
+            <span class="mono-label">Moodboard editorial gerado a partir do Dossiê Base do escritório</span>
+            <span class="mono-label">Golden hour · Lago</span>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             SCENE 04 · VIRADA 02 · CONCEITO E VISUAL (TRANSIÇÃO TRIPLA) (#1E1D1B)
+             ================================================================= -->
+        <section class="scene scene--code" data-scene="4" data-start="39" data-end="52">
+          <div class="scene-topbar">
+            <div class="brand-mark">
+              <img class="brand-mark__img" src="../assets/logo-negativo-transparente.png" alt="Arquiteto Híbrido" />
+            </div>
+            <span class="mono-label">04 / 07 · Virada 02 · Conceito e Visual</span>
+            <span class="scene-meta-pill">Pilar 1 · Visual e Filme</span>
+          </div>
+
+          <div>
+            <h2 class="scene-heading" style="color:var(--ah-paper);">
+              <span class="mask-line"><span class="mask-inner delay-1">Do croqui ao modelo 3D e ao <span class="ah-italic" style="color:var(--ah-sand);">render final.</span></span></span>
+            </h2>
+          </div>
+
+          <div class="s4-layout">
+            <!-- Real Triple Split Transition: Croqui -> Modelo 3D -> Render Final (pixel-aligned 1600x900) -->
+            <div class="triple-frame fade-rise delay-2" id="tripleFrame" aria-label="Transição tripla pixel-alinhada da Casa Mirante entre croqui em nanquim, modelo 3D e render final">
+              <img class="triple-img triple-img--croqui" src="../assets/casa-mirante-vista-01-croqui.jpg" alt="Croqui autoral em nanquim da Casa Mirante" />
+              <img class="triple-img triple-img--skp" src="../assets/casa-mirante-vista-01-skp.jpg" alt="Modelo 3D da Casa Mirante em estudo volumétrico" />
+              <img class="triple-img triple-img--render" src="../assets/casa-mirante-vista-01-render.jpg" alt="Render final da Casa Mirante na encosta do lago" />
+
+              <div class="triple-divider triple-divider--one" aria-hidden="true"></div>
+              <div class="triple-divider triple-divider--two" aria-hidden="true"></div>
+
+              <span class="triple-label triple-label--croqui">Croqui</span>
+              <span class="triple-label triple-label--skp">Modelo 3D</span>
+              <span class="triple-label triple-label--render">Render Final</span>
+            </div>
+
+            <!-- Right architectural technical spec rail -->
+            <aside class="s4-specs fade-rise delay-3">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="mono-label" style="color:var(--ah-sand);">Ficha visual</span>
+                <span class="mono-label" style="color:var(--ah-clay);">1600×900</span>
+              </div>
+
+              <div class="s4-spec-rows">
+                <div class="s4-spec-item">
+                  <span class="s4-spec-key">Projeto</span>
+                  <span class="s4-spec-val">Casa Mirante · 540 m²</span>
+                </div>
+                <div class="s4-spec-item">
+                  <span class="s4-spec-key">Implantação</span>
+                  <span class="s4-spec-val">Encosta sobre o lago, laje em balanço e piscina linear</span>
+                </div>
+                <div class="s4-spec-item">
+                  <span class="s4-spec-key">Transição tripla</span>
+                  <span class="s4-spec-val">Croqui em nanquim → Modelo 3D → Render final com eixos preservados</span>
+                </div>
+                <div class="s4-spec-item">
+                  <span class="s4-spec-key">Ecossistema</span>
+                  <span class="s4-spec-val">Google · OpenAI · Claude · Grok · Muse</span>
+                </div>
+              </div>
+
+              <div class="s4-hint">
+                <span class="s4-hint-dot"></span>
+                <span>3 camadas pixel-alinhadas</span>
+              </div>
+            </aside>
+          </div>
+
+          <div class="scene-footer">
+            <span class="mono-label">Transição tripla · Mesma câmera, proporção e eixos em todas as etapas</span>
+            <span class="mono-label">Processamento em nuvem · Agnóstico de software</span>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             SCENE 05 · VIRADA 03 · EXECUTIVO E CUSTO (#F4F1EA)
+             ================================================================= -->
+        <section class="scene scene--paper" data-scene="5" data-start="52" data-end="65">
+          <div class="scene-topbar">
+            <div class="brand-mark">
+              <img class="brand-mark__img" src="../assets/logo-positivo-transparente.png" alt="Arquiteto Híbrido" />
+            </div>
+            <span class="mono-label">05 / 07 · Virada 03 · Executivo e Custo</span>
+            <span class="scene-meta-pill">Pilar 2 · Executivo e EAP</span>
+          </div>
+
+          <div>
+            <h2 class="scene-heading">
+              <span class="mask-line"><span class="mask-inner delay-1">Dez disciplinas e orçamento em <span class="ah-italic terracota">três cenários.</span></span></span>
+            </h2>
+          </div>
+
+          <div class="s5-grid">
+            <!-- Left Interior Crop + EAP 3 Scenarios for 540 m² -->
+            <div class="card-paper eap-card fade-rise delay-2">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="mono-label">EAP · 540 m² · 15 Etapas</span>
+                <span class="pill-mini" style="font-size:0.7cqw;">Estimativa ilustrativa</span>
+              </div>
+
+              <div class="s5-interior-strip">
+                <img src="../assets/casa-mirante-fachada-lateral.jpg" alt="Fachada lateral da Casa Mirante com dois pátios e três taludes paisagísticos" />
+                <span class="s5-interior-tag">Fachada lateral · 2 pátios e 3 taludes</span>
+              </div>
+
+              <div class="eap-bars">
+                <div class="eap-row">
+                  <div class="eap-row-top">
+                    <span class="eap-name">Econômico</span>
+                    <span class="eap-val">R$ 5.000/m² · R$ 2,70 mi</span>
+                  </div>
+                  <div class="eap-track">
+                    <div class="eap-fill" style="width:55.6%; background:var(--ah-slate); animation-delay:0.25s;"></div>
+                  </div>
+                </div>
+
+                <div class="eap-row">
+                  <div class="eap-row-top">
+                    <span class="eap-name">
+                      Médio
+                      <span style="width:0.52cqw; height:0.52cqw; border-radius:9999px; background:var(--ah-cta); display:inline-block;"></span>
+                    </span>
+                    <span class="eap-val" style="color:var(--ah-ink); font-weight:500;">R$ 6.800/m² · R$ 3,67 mi</span>
+                  </div>
+                  <div class="eap-track">
+                    <div class="eap-fill" style="width:75.6%; background:var(--ah-oak); animation-delay:0.38s;"></div>
+                  </div>
+                </div>
+
+                <div class="eap-row">
+                  <div class="eap-row-top">
+                    <span class="eap-name">Alto</span>
+                    <span class="eap-val">R$ 9.000/m² · R$ 4,86 mi</span>
+                  </div>
+                  <div class="eap-track">
+                    <div class="eap-fill" style="width:100%; background:var(--ah-ink); animation-delay:0.5s;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="eap-tags">
+                <span class="pill-mini">Fundação</span>
+                <span class="pill-mini">Esquadrias</span>
+                <span class="pill-mini">Marcenaria</span>
+                <span class="pill-mini">Travertino</span>
+                <span class="pill-mini">Piscina</span>
+              </div>
+            </div>
+
+            <!-- Right 10 Disciplines -->
+            <div class="card-white disc-card fade-rise delay-3">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="mono-label">Caderno Executivo · 10 Disciplinas</span>
+                <span class="mono-label" style="color:var(--ah-ink);">Base padrão</span>
+              </div>
+
+              <div class="disc-grid">
+                <div class="disc-item fade-rise delay-2"><span class="disc-idx">01</span><span>Construir e demolir</span></div>
+                <div class="disc-item fade-rise delay-2"><span class="disc-idx">02</span><span>Arquitetura cotada</span></div>
+                <div class="disc-item fade-rise delay-3"><span class="disc-idx">03</span><span>Marcenaria</span></div>
+                <div class="disc-item fade-rise delay-3"><span class="disc-idx">04</span><span>Elétrica</span></div>
+                <div class="disc-item fade-rise delay-4"><span class="disc-idx">05</span><span>Hidráulica</span></div>
+                <div class="disc-item fade-rise delay-4"><span class="disc-idx">06</span><span>Luminotécnico</span></div>
+                <div class="disc-item fade-rise delay-5"><span class="disc-idx">07</span><span>Forro</span></div>
+                <div class="disc-item fade-rise delay-5"><span class="disc-idx">08</span><span>Paginação de piso</span></div>
+                <div class="disc-item fade-rise delay-6"><span class="disc-idx">09</span><span>Pedras e marmoraria</span></div>
+                <div class="disc-item fade-rise delay-6"><span class="disc-idx">10</span><span>Esquadrias e detalhes</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="scene-footer">
+            <span class="mono-label">Quantitativos e comparativo automático de fornecedores integrados</span>
+            <span class="mono-label">6 Planilhas .xlsx · Fórmulas vivas</span>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             SCENE 06 · VIRADA 04 · NORMAS E OBRA (#161616)
+             ================================================================= -->
+        <section class="scene scene--ink" data-scene="6" data-start="65" data-end="77">
+          <div class="scene-topbar">
+            <div class="brand-mark">
+              <img class="brand-mark__img" src="../assets/logo-negativo-transparente.png" alt="Arquiteto Híbrido" />
+            </div>
+            <span class="mono-label">06 / 07 · Virada 04 · Normas e Obra</span>
+            <span class="scene-meta-pill">Pilar 3 · Gestão e Obra</span>
+          </div>
+
+          <div>
+            <h2 class="scene-heading" style="color:var(--ah-paper);">
+              <span class="mask-line"><span class="mask-inner delay-1">Norma com página exata e obra relatada <span class="ah-italic" style="color:var(--ah-sand);">por voz.</span></span></span>
+            </h2>
+          </div>
+
+          <div class="s6-grid">
+            <!-- Left NotebookLM Closed Base -->
+            <div class="nb-card fade-rise delay-2">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="mono-label" style="color:var(--ah-sand);">NotebookLM · Base fechada</span>
+                <span class="mono-label" style="color:#CFD5CC;">Fonte verificada</span>
+              </div>
+
+              <div class="nb-query">
+                Consulta: "Largura mínima em rota acessível interna e recuo lateral"
+              </div>
+
+              <div class="nb-quote">
+                "A largura mínima recomendada para corredores de uso comum em rotas acessíveis deve respeitar 0,90 m, garantindo passagem contínua e giro conforme o leiaute técnico."
+              </div>
+
+              <div class="nb-citations">
+                <span class="cite-pill">NBR 9050:2020 · Pág. 42 · Item 6.11</span>
+                <span class="cite-pill">Código de Obras · Art. 58</span>
+              </div>
+            </div>
+
+            <!-- Right 3-min voice to PDF report -->
+            <div class="obra-card fade-rise delay-3">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="mono-label" style="color:var(--ah-ink);">Relatório de visita · Casa Mirante</span>
+                <span class="pill-mini" style="font-size:0.72cqw;">Áudio 03:00</span>
+              </div>
+
+              <div class="obra-audio-strip">
+                <span class="mono-label" style="color:var(--ah-oak); font-size:0.76cqw;">Canteiro</span>
+                <div class="mini-wave" id="waveS6" aria-hidden="true"></div>
+                <span class="mono-label" style="color:var(--ah-ink); font-size:0.78cqw;">03:00</span>
+              </div>
+
+              <div class="obra-items">
+                <div class="obra-row fade-rise delay-4">
+                  <div>
+                    <div class="obra-room">Suíte Máster</div>
+                    <div class="obra-task">Revisar ponto de elétrica da arandela</div>
+                  </div>
+                  <span class="obra-due">Elétrica · D+2</span>
+                </div>
+                <div class="obra-row fade-rise delay-5">
+                  <div>
+                    <div class="obra-room">Cozinha em carvalho</div>
+                    <div class="obra-task">Conferir cota da bancada em travertino</div>
+                  </div>
+                  <span class="obra-due">Marcenaria · D+4</span>
+                </div>
+                <div class="obra-row fade-rise delay-6">
+                  <div>
+                    <div class="obra-room">Piscina linear</div>
+                    <div class="obra-task">Validar caimento da grelha junto ao terraço</div>
+                  </div>
+                  <span class="obra-due">Civil · D+3</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="scene-footer">
+            <span class="mono-label">Contratos, aditivos e POPs executivos no mesmo fluxo</span>
+            <span class="mono-label">12 Modelos .docx editáveis</span>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             SCENE 07 · VIRADA 05 · MARKETING, PROPOSTA E OFERTA (#F4F1EA)
+             ================================================================= -->
+        <section class="scene scene--paper" data-scene="7" data-start="77" data-end="90">
+          <svg class="bg-grid-svg" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+            <g stroke="rgba(22,22,22,0.065)" stroke-width="1" fill="none">
+              <line x1="200" y1="0" x2="200" y2="900" />
+              <line x1="800" y1="0" x2="800" y2="900" />
+              <line x1="1400" y1="0" x2="1400" y2="900" />
+              <line x1="0" y1="450" x2="1600" y2="450" />
+            </g>
+          </svg>
+
+          <div class="scene-topbar">
+            <div class="brand-mark">
+              <img class="brand-mark__img" src="../assets/logo-positivo-transparente.png" alt="Arquiteto Híbrido" />
+            </div>
+            <span class="mono-label">07 / 07 · Virada 05 · Marketing, Proposta e Oferta</span>
+            <span class="scene-meta-pill">Pilar 4 · Turma Fundadora</span>
+          </div>
+
+          <div class="s7-grid">
+            <!-- Left Marketing, Hub de Cálculos + Semáforo + Proposta -->
+            <div class="s7-left fade-rise delay-1">
+              <div class="pilar4-chip fade-rise delay-2">
+                <span class="pilar4-chip-dot"></span>
+                <span>Prospecção · Mídias sociais · Contratos</span>
+              </div>
+
+              <div class="semaforo-card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="mono-label">Hub de Cálculos · 11 abas</span>
+                  <span class="mono-label" style="color:var(--ah-ink);">Semáforo</span>
+                </div>
+                <div class="semaforo-list">
+                  <div class="sem-row sem-row--active">
+                    <span>Margem saudável</span>
+                    <span class="sem-dot"></span>
+                  </div>
+                  <div class="sem-row">
+                    <span>Margem apertada</span>
+                    <span class="sem-dot"></span>
+                  </div>
+                  <div class="sem-row">
+                    <span>Prejuízo</span>
+                    <span class="sem-dot"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="s7-metrics fade-rise delay-3">
+                <div class="s7-metric-pill">Proposta em 8 blocos</div>
+                <div class="s7-metric-pill">Deck Comercial</div>
+                <div class="s7-metric-pill">Mídias sociais e pautas</div>
+                <div class="s7-metric-pill">Contratos e Hub Notion</div>
+              </div>
+
+              <p class="s7-quote fade-rise delay-4">
+                Autoria humana com <span class="ah-italic terracota">multiplicação</span> tecnológica.
+              </p>
+              <p class="s7-footnote fade-rise delay-5">
+                CAU como apoio em projetos complexos.
+              </p>
+            </div>
+
+            <!-- Right Clean Offer Card -->
+            <div class="offer-card fade-rise delay-2">
+              <span class="mono-label">Condição de abertura</span>
+              <div>
+                <h2 class="offer-title">Arquiteto Híbrido · 40 Aulas</h2>
+                <p class="offer-sub">5 blocos estruturados · 91 prompts · 6 planilhas .xlsx · 12 modelos .docx</p>
+              </div>
+
+              <div class="offer-divider"></div>
+
+              <div class="offer-price-block">
+                <span class="offer-regular">Valor regular R$ 997</span>
+                <div class="offer-founder">
+                  <span class="offer-founder-label">Turma Fundadora</span>
+                  <span class="offer-founder-price">R$ 697</span>
+                </div>
+              </div>
+
+              <div class="offer-badges">
+                <span class="offer-guarantee">Garantia de 7 dias</span>
+                <span class="offer-guarantee">Acesso imediato</span>
+              </div>
+
+              <a class="offer-cta" href="../index.html#oferta">
+                <span>Ver página de inscrição</span>
+                <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="3" y1="9" x2="15" y2="9" />
+                  <polyline points="10,4 15,9 10,14" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="scene-footer">
+            <span class="mono-label">Pagamento único · Sem cronômetro falso</span>
+            <span class="mono-label">Escola Perez Architects</span>
+          </div>
+        </section>
+
+        <!-- Discreet initial start button -->
+        <div class="start-overlay" id="startOverlay">
+          <button class="start-pill" id="startBtn" type="button">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="3,2 14,8 3,14" /></svg>
+            <span>Reproduzir prévia cinética</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Optional synced narration caption strip -->
+    <div class="caption-bar" id="captionBar" aria-live="polite">
+      <span class="caption-tag" id="captionTag">Cena 01</span>
+      <p class="caption-text" id="captionText"></p>
+    </div>
+
+    <!-- Apple-style minimalist control deck -->
+    <div class="controls-deck">
+      <div class="progress-wrap" id="progressWrap" role="slider" aria-label="Linha do tempo do vídeo" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0">
+        <div class="progress-rail">
+          <div class="progress-fill" id="progressFill"></div>
+          <div class="progress-thumb" id="progressThumb"></div>
+          <!-- Scene markers injected by JS -->
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="ctrl-group">
+          <button class="ctrl-btn" id="playPauseBtn" type="button" title="Reproduzir ou pausar (Espaço)" aria-label="Reproduzir ou pausar">
+            <svg id="playIcon" viewBox="0 0 16 16" fill="currentColor"><polygon points="3,2 14,8 3,14" /></svg>
+            <svg id="pauseIcon" viewBox="0 0 16 16" fill="currentColor" style="display:none;"><rect x="3" y="2" width="3.8" height="12" rx="1"/><rect x="9.2" y="2" width="3.8" height="12" rx="1"/></svg>
+          </button>
+          <button class="ctrl-btn" id="restartBtn" type="button" title="Reiniciar (R)" aria-label="Reiniciar">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2.8 8a5.2 5.2 0 1 0 1.6-3.75L2.5 6" />
+              <polyline points="2.5,2.6 2.5,6 6,6" />
+            </svg>
+          </button>
+          <span class="time-readout" id="timeReadout">00:00 / 01:30</span>
+        </div>
+
+        <nav class="chapters-strip" id="chaptersStrip" aria-label="Capítulos da prévia">
+          <!-- Buttons 01 to 07 injected by JS -->
+        </nav>
+
+        <div class="ctrl-group">
+          <button class="ctrl-btn" id="captionToggleBtn" type="button" aria-pressed="false" title="Alternar legenda da narração (C)">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1.5" y="3" width="13" height="10" rx="2" />
+              <line x1="4.5" y1="7" x2="8.5" y2="7" />
+              <line x1="10.2" y1="7" x2="11.5" y2="7" />
+              <line x1="4.5" y1="10" x2="11.5" y2="10" />
+            </svg>
+            <span class="btn-label">Legenda da narração</span>
+          </button>
+          <button class="ctrl-btn" id="fullscreenBtn" type="button" title="Tela cheia (F)" aria-label="Tela cheia">
+            <svg id="fsExpandIcon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="2,6 2,2 6,2" />
+              <polyline points="10,2 14,2 14,6" />
+              <polyline points="14,10 14,14 10,14" />
+              <polyline points="6,14 2,14 2,10" />
+            </svg>
+            <span class="btn-label">Tela cheia</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const DURATION = 90;
+      const SCENES = [
+        {
+          id: 1,
+          code: '01',
+          label: 'Manifesto',
+          start: 0,
+          end: 13,
+          caption: 'Um estúdio inteiro operando a partir da sua autoria. Na Casa Mirante, estética, código, orçamento, lei e obra operam no mesmo projeto.'
+        },
+        {
+          id: 2,
+          code: '02',
+          label: 'O Custo do FAD',
+          start: 13,
+          end: 26,
+          caption: 'Quando cada ferramenta trabalha solta no FAD, a IA apenas multiplica o retrabalho. Um sistema híbrido une as cinco etapas em uma linha única.'
+        },
+        {
+          id: 3,
+          code: '03',
+          label: 'Virada 01 · Briefing e Conceito',
+          start: 26,
+          end: 39,
+          caption: 'Virada um: quatro minutos de áudio da Casa Mirante viram ata com falantes identificados e paleta em concreto, carvalho escuro, travertino e pedra natural.'
+        },
+        {
+          id: 4,
+          code: '04',
+          label: 'Virada 02 · Conceito e Visual',
+          start: 39,
+          end: 52,
+          caption: 'Virada dois: transição tripla pixel-alinhada da Casa Mirante, do croqui em nanquim ao modelo 3D e ao render final na encosta do lago.'
+        },
+        {
+          id: 5,
+          code: '05',
+          label: 'Virada 03 · Executivo e Custo',
+          start: 52,
+          end: 65,
+          caption: 'Virada três: dez disciplinas executivas estruturadas e orçamento por etapa para quinhentos e quarenta metros quadrados em três cenários comparativos.'
+        },
+        {
+          id: 6,
+          code: '06',
+          label: 'Virada 04 · Normas e Obra',
+          start: 65,
+          end: 77,
+          caption: 'Virada quatro: normas no NotebookLM citando artigo e página exata, somadas ao áudio de obra de três minutos virando relatório em PDF.'
+        },
+        {
+          id: 7,
+          code: '07',
+          label: 'Virada 05 · Marketing, Proposta e Oferta',
+          start: 77,
+          end: 90,
+          caption: 'Virada cinco: marketing, mídias sociais, Hub de Cálculos com onze abas, proposta em oito blocos, deck comercial e contratos, com o CAU como apoio em projetos complexos. Arquiteto Híbrido: quarenta aulas na Turma Fundadora por seiscentos e noventa e sete reais.'
+        }
+      ];
+
+      // Build clean deterministic waveforms
+      function populateWave(containerId, count, accentIndex) {
+        const host = document.getElementById(containerId);
+        if (!host) return;
+        const heights = [26, 48, 34, 72, 58, 92, 64, 42, 86, 98, 70, 52, 78, 90, 60, 38, 66, 84, 54, 40, 74, 62, 46, 80, 56, 36, 52, 30];
+        for (let i = 0; i < count; i++) {
+          const bar = document.createElement('span');
+          bar.className = containerId === 'waveS3' ? 'wave-bar' : '';
+          if (i === accentIndex) bar.classList.add('wave-bar--accent');
+          const h = heights[i % heights.length];
+          bar.style.height = h + '%';
+          bar.style.animationDelay = ((i * 0.08) % 1.2).toFixed(2) + 's';
+          host.appendChild(bar);
+        }
+      }
+      populateWave('waveS3', 28, 12);
+      populateWave('waveS6', 22, -1);
+
+      const playerShell = document.getElementById('playerShell');
+      const stage = document.getElementById('stage');
+      const sceneEls = Array.from(document.querySelectorAll('.scene'));
+      const startOverlay = document.getElementById('startOverlay');
+      const startBtn = document.getElementById('startBtn');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const playIcon = document.getElementById('playIcon');
+      const pauseIcon = document.getElementById('pauseIcon');
+      const restartBtn = document.getElementById('restartBtn');
+      const timeReadout = document.getElementById('timeReadout');
+      const progressWrap = document.getElementById('progressWrap');
+      const progressFill = document.getElementById('progressFill');
+      const progressThumb = document.getElementById('progressThumb');
+      const progressRail = progressWrap.querySelector('.progress-rail');
+      const chaptersStrip = document.getElementById('chaptersStrip');
+      const captionBar = document.getElementById('captionBar');
+      const captionTag = document.getElementById('captionTag');
+      const captionText = document.getElementById('captionText');
+      const captionToggleBtn = document.getElementById('captionToggleBtn');
+      const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+      // Inject scene markers & chapter buttons
+      const chapButtons = [];
+      SCENES.forEach((sc, idx) => {
+        if (idx > 0) {
+          const marker = document.createElement('span');
+          marker.className = 'progress-marker';
+          marker.style.left = ((sc.start / DURATION) * 100) + '%';
+          marker.title = `${sc.code} · ${sc.label}`;
+          progressRail.appendChild(marker);
+        }
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chap-btn' + (idx === 0 ? ' is-active' : '');
+        btn.textContent = sc.code;
+        btn.title = `${sc.code} · ${sc.label}`;
+        btn.addEventListener('click', () => {
+          hideStartOverlay();
+          activateScene(sc.id, true);
+        });
+        chaptersStrip.appendChild(btn);
+        chapButtons.push(btn);
+      });
+
+      let currentTime = 0;
+      let currentSceneId = 1;
+      let isPlaying = false;
+      let captionsOpen = false;
+      let lastTick = 0;
+      let rafId = null;
+
+      function formatTime(sec) {
+        const s = Math.max(0, Math.min(DURATION, Math.floor(sec)));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+      }
+
+      function getSceneForTime(t) {
+        for (let i = SCENES.length - 1; i >= 0; i--) {
+          if (t >= SCENES[i].start) return SCENES[i];
+        }
+        return SCENES[0];
+      }
+
+      function updateUI() {
+        const pct = (currentTime / DURATION) * 100;
+        progressFill.style.width = pct + '%';
+        progressThumb.style.left = pct + '%';
+        progressWrap.setAttribute('aria-valuenow', String(Math.floor(currentTime)));
+        timeReadout.textContent = `${formatTime(currentTime)} / 01:30`;
+
+        const sc = SCENES[currentSceneId - 1];
+        captionTag.textContent = `Cena ${sc.code}`;
+        captionText.textContent = sc.caption;
+
+        chapButtons.forEach((btn, idx) => {
+          btn.classList.toggle('is-active', idx + 1 === currentSceneId);
+        });
+
+        playIcon.style.display = isPlaying ? 'none' : 'block';
+        pauseIcon.style.display = isPlaying ? 'block' : 'none';
+      }
+
+      function replaySceneAnimations(sceneEl) {
+        sceneEl.classList.remove('is-active');
+        void sceneEl.offsetWidth;
+        sceneEl.classList.add('is-active');
+      }
+
+      function hideStartOverlay() {
+        startOverlay.classList.add('is-hidden');
+      }
+
+      function activateScene(sceneId, keepPlayState) {
+        const target = SCENES.find(s => s.id === sceneId) || SCENES[0];
+        currentSceneId = target.id;
+        currentTime = target.start;
+
+        // Allow entry animations to play cleanly even if timeline is paused
+        stage.classList.remove('is-paused-anim');
+
+        sceneEls.forEach(el => {
+          const id = Number(el.dataset.scene);
+          if (id === target.id) {
+            replaySceneAnimations(el);
+          } else {
+            el.classList.remove('is-active');
+          }
+        });
+
+        if (!keepPlayState) {
+          isPlaying = false;
+          cancelLoop();
+        } else if (isPlaying) {
+          lastTick = performance.now();
+        }
+        updateUI();
+      }
+
+      function tick(now) {
+        if (!isPlaying) return;
+        const dt = (now - lastTick) / 1000;
+        lastTick = now;
+        currentTime += dt;
+
+        if (currentTime >= DURATION) {
+          currentTime = DURATION;
+          isPlaying = false;
+          cancelLoop();
+          updateUI();
+          return;
+        }
+
+        const sc = getSceneForTime(currentTime);
+        if (sc.id !== currentSceneId) {
+          currentSceneId = sc.id;
+          sceneEls.forEach(el => {
+            const id = Number(el.dataset.scene);
+            if (id === sc.id) replaySceneAnimations(el);
+            else el.classList.remove('is-active');
+          });
+        }
+
+        updateUI();
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function cancelLoop() {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      function play() {
+        hideStartOverlay();
+        if (currentTime >= DURATION - 0.1) {
+          activateScene(1, false);
+        }
+        isPlaying = true;
+        stage.classList.remove('is-paused-anim');
+        lastTick = performance.now();
+        updateUI();
+        cancelLoop();
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function pause() {
+        isPlaying = false;
+        stage.classList.add('is-paused-anim');
+        cancelLoop();
+        updateUI();
+      }
+
+      function togglePlay() {
+        if (isPlaying) pause();
+        else play();
+      }
+
+      function restart() {
+        hideStartOverlay();
+        activateScene(1, false);
+        play();
+      }
+
+      function seekToSeconds(sec) {
+        hideStartOverlay();
+        const clamped = Math.max(0, Math.min(DURATION, sec));
+        const sc = getSceneForTime(clamped);
+        currentTime = clamped;
+        stage.classList.remove('is-paused-anim');
+        if (sc.id !== currentSceneId) {
+          currentSceneId = sc.id;
+          sceneEls.forEach(el => {
+            const id = Number(el.dataset.scene);
+            if (id === sc.id) replaySceneAnimations(el);
+            else el.classList.remove('is-active');
+          });
+        }
+        if (isPlaying) lastTick = performance.now();
+        updateUI();
+      }
+
+      function toggleCaptions(forceState) {
+        captionsOpen = typeof forceState === 'boolean' ? forceState : !captionsOpen;
+        captionBar.classList.toggle('is-visible', captionsOpen);
+        captionToggleBtn.classList.toggle('is-on', captionsOpen);
+        captionToggleBtn.setAttribute('aria-pressed', String(captionsOpen));
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          if (playerShell.requestFullscreen) playerShell.requestFullscreen();
+          else if (playerShell.webkitRequestFullscreen) playerShell.webkitRequestFullscreen();
+        } else {
+          if (document.exitFullscreen) document.exitFullscreen();
+        }
+      }
+
+      // Wire events
+      startBtn.addEventListener('click', play);
+      playPauseBtn.addEventListener('click', togglePlay);
+      restartBtn.addEventListener('click', restart);
+      captionToggleBtn.addEventListener('click', () => toggleCaptions());
+      fullscreenBtn.addEventListener('click', toggleFullscreen);
+
+      progressWrap.addEventListener('click', (e) => {
+        const rect = progressRail.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        seekToSeconds(ratio * DURATION);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          togglePlay();
+        } else if (e.key === 'ArrowRight') {
+          hideStartOverlay();
+          activateScene(Math.min(7, currentSceneId + 1), isPlaying);
+        } else if (e.key === 'ArrowLeft') {
+          hideStartOverlay();
+          activateScene(Math.max(1, currentSceneId - 1), isPlaying);
+        } else if (e.key === 'c' || e.key === 'C') {
+          toggleCaptions();
+        } else if (e.key === 'r' || e.key === 'R') {
+          restart();
+        } else if (e.key === 'f' || e.key === 'F') {
+          toggleFullscreen();
+        } else if (/^[1-7]$/.test(e.key)) {
+          hideStartOverlay();
+          activateScene(Number(e.key), isPlaying);
+        }
+      });
+
+      // Expose clean control API for inspection & external embeds
+      window.vslJumpToScene = function (n, opts) {
+        const options = opts || {};
+        hideStartOverlay();
+        activateScene(Number(n), false);
+        if (options.captions === true) toggleCaptions(true);
+        if (options.captions === false) toggleCaptions(false);
+        return SCENES[currentSceneId - 1];
+      };
+      window.vslSeek = seekToSeconds;
+      window.vslPlay = play;
+      window.vslPause = pause;
+
+      // Support URL hash or query param ?scene=4 for direct deep-linking
+      const params = new URLSearchParams(window.location.search);
+      const qScene = Number(params.get('scene'));
+      if (qScene >= 1 && qScene <= 7) {
+        hideStartOverlay();
+        activateScene(qScene, false);
+        if (params.get('captions') === '1') toggleCaptions(true);
+      } else {
+        updateUI();
+      }
+    })();
+  </script>
+</body>
+</html>
